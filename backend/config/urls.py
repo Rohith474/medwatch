@@ -3,6 +3,7 @@ from django.urls import path, include
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
 
 @api_view(['GET'])
@@ -26,6 +27,8 @@ def api_root(request):
                 'staff_pending': '/api/v1/auth/staff/pending-results/',
             },
             'admin_panel': '/admin/',
+            'docs_swagger': '/api/docs/',
+            'docs_redoc': '/api/redoc/',
         },
         'frontend_ui': 'http://localhost:3000',
     })
@@ -34,6 +37,9 @@ def api_root(request):
 urlpatterns = [
     path('', api_root, name='root'),
     path('api/v1/', api_root, name='api-root'),
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     path('admin/', admin.site.urls),
     path('api/v1/drugs/', include('apps.drugs.urls')),
     path('api/v1/search/', include('apps.search.urls')),
