@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import StaffLayout, { StaffRedirect } from '@/components/StaffLayout';
-import { importCDSCOPdf, CDSCOImportResult, useStaffSession } from '@/lib/staff-api';
+import { importCDSCOPdf, autoSyncCDSCO, CDSCOImportResult, useStaffSession } from '@/lib/staff-api';
 
 export default function CDSCOImportPage() {
   const { ready, user } = useStaffSession();
@@ -10,8 +10,23 @@ export default function CDSCOImportPage() {
   const [pdfUrl, setPdfUrl] = useState('');
   const [source, setSource] = useState('CDSCO');
   const [loading, setLoading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<CDSCOImportResult | null>(null);
+
+  const handleAutoSync = async () => {
+    setError('');
+    setResult(null);
+    setSyncing(true);
+    try {
+      const res = await autoSyncCDSCO();
+      setResult(res);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Auto-sync failed');
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,6 +74,24 @@ export default function CDSCOImportPage() {
           <code className="bg-white px-1.5 py-0.5 rounded font-mono">is_active=False</code> (Staging). A{' '}
           <strong>Data Approver</strong> must review and approve them at{' '}
           <Link href="/staff/approve" className="underline font-bold">/staff/approve</Link> before citizens see them.
+        </div>
+
+        {/* 1-Click Auto-Sync from cdsco.gov.in */}
+        <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-sm font-black text-indigo-950">🔄 Auto-Sync from cdsco.gov.in</h2>
+            <p className="text-xs text-indigo-700 mt-1">
+              Automatically scan official CDSCO Alert pages for the latest NSQ PDFs and stage them for approval.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleAutoSync}
+            disabled={syncing || loading}
+            className="px-5 py-2.5 bg-indigo-700 hover:bg-indigo-800 disabled:bg-indigo-400 text-white text-xs font-bold rounded-xl shadow-sm whitespace-nowrap transition-colors"
+          >
+            {syncing ? '⏳ Scanning CDSCO...' : '⚡ Sync Latest Now'}
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-2xl p-6 space-y-5 shadow-sm">

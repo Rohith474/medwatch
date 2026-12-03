@@ -848,6 +848,40 @@ class StaffCDSCOImportView(APIView):
         }, status=201)
 
 
+class StaffCDSCOAutoSyncView(APIView):
+    """Super Admin / Uploader: automatically scan cdsco.gov.in for latest NSQ PDFs."""
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        try:
+            role = request.user.admin_profile.role
+        except Exception:
+            role = 'SUPER_ADMIN' if request.user.is_superuser else None
+        if role not in ('SUPER_ADMIN', 'UPLOADER'):
+            return Response({'error': 'Permission denied.'}, status=403)
+
+        from apps.drugs.cdsco_sync import sync_latest_cdsco_nsq
+
+        result = sync_latest_cdsco_nsq(limit=3)
+        log_audit(
+            request,
+            'CDSCO_PDF_IMPORTED',
+            target='CDSCO Auto-Sync (cdsco.gov.in)',
+            details=(
+                f"PDFs: {len(result['processed_urls'])}, "
+                f"Imported: {result['imported_count']}, Skipped: {result['skipped_count']}"
+            ),
+        )
+        return Response({
+            'message': (
+                f"Checked cdsco.gov.in ({len(result['processed_urls'])} PDF(s) parsed). "
+                f"Imported {result['imported_count']} new record(s) into staging, "
+                f"{result['skipped_count']} duplicate(s) skipped."
+            ),
+            **result,
+        })
+
+
 class StaffCitizenReportsView(APIView):
     """Super Admin & Data Approver: view, update status, or delete citizen reports."""
     permission_classes = [IsAuthenticated]

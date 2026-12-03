@@ -83,6 +83,14 @@ export default function Navbar() {
           </button>
           <EnableAlertsButton compact />
           <Link
+            href="/staff/login"
+            title="Staff Portal (Login & Register)"
+            aria-label="Staff Portal"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-lg transition-all"
+          >
+            🛡️
+          </Link>
+          <Link
             href="/search"
             title={t('nav_check_med')}
             className="pill-btn bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white px-4 py-2 text-xs font-bold shadow-lg shadow-blue-500/30 transition-all flex-shrink-0"
@@ -113,6 +121,7 @@ export default function Navbar() {
           <Link href="/alerts" className="hover:text-blue-300 py-1 flex items-center gap-2" onClick={() => setMenuOpen(false)}>🚨 {t('nav_alerts')}</Link>
           <Link href="/regulations" className="hover:text-blue-300 py-1 flex items-center gap-2" onClick={() => setMenuOpen(false)}>📋 {t('nav_regulations')}</Link>
           <Link href="/report" className="hover:text-red-300 text-red-200 py-1 flex items-center gap-2" onClick={() => setMenuOpen(false)}>🚨 {t('nav_report_full')}</Link>
+          <Link href="/staff/login" className="hover:text-blue-300 py-1 flex items-center gap-2" onClick={() => setMenuOpen(false)}>🛡️ Staff Portal (Login / Register)</Link>
           <button
             type="button"
             onClick={() => { toggleLang(); setMenuOpen(false); }}

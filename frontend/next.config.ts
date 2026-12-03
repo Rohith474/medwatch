@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'standalone',
+  ...(process.env.DOCKER_BUILD === '1' ? { output: 'standalone' } : {}),
   /* API proxy to Django backend */
   async rewrites() {
     return [

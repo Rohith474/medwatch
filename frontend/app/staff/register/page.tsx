@@ -62,6 +62,53 @@ const ROLE_CONFIG: Record<StaffRole, {
   },
 };
 
+const ROLE_SAMPLE_DATA: Record<StaffRole, {
+  name: string;
+  mobilePrefix: string;
+  designation: string;
+  qualification: string;
+  licence_number: string;
+  govt_id_number: string;
+  admin_auth_code: string;
+}> = {
+  SUPER_ADMIN: {
+    name: 'Dr. Arun Menon',
+    mobilePrefix: '984701',
+    designation: 'Deputy Drugs Controller',
+    qualification: 'M.Pharm, Ph.D',
+    licence_number: 'GO-KL-DC-2026-09',
+    govt_id_number: 'KL-GOV-88412',
+    admin_auth_code: 'KDC-ADMIN-2024',
+  },
+  APPROVER: {
+    name: 'Meera Nair',
+    mobilePrefix: '984702',
+    designation: 'Senior Drug Inspector',
+    qualification: 'B.Pharm, M.Pharm',
+    licence_number: 'KL-DI-2026-0142',
+    govt_id_number: 'KL-GOV-55231',
+    admin_auth_code: '',
+  },
+  UPLOADER: {
+    name: 'Rahul Krishnan',
+    mobilePrefix: '984703',
+    designation: 'Pharmacy Data Officer',
+    qualification: 'D.Pharm',
+    licence_number: 'DPHARM-KL-2025-318',
+    govt_id_number: 'KL-GOV-66109',
+    admin_auth_code: '',
+  },
+  DEPT_OFFICER: {
+    name: 'Lakshmi Pillai',
+    mobilePrefix: '984704',
+    designation: 'Gazette & Regulations Officer',
+    qualification: 'M.Pharm',
+    licence_number: 'KL-POST-ORD-2026-012',
+    govt_id_number: 'KL-GOV-77304',
+    admin_auth_code: '',
+  },
+};
+
 export default function StaffRegisterPage() {
   const [selectedRole, setSelectedRole] = useState<StaffRole>('APPROVER');
   const [form, setForm] = useState({
@@ -85,6 +132,26 @@ export default function StaffRegisterPage() {
 
   const cfg = ROLE_CONFIG[selectedRole];
   const isReq = (field: string) => cfg.requiredFields.includes(field);
+
+  const handleFillSample = () => {
+    const sample = ROLE_SAMPLE_DATA[selectedRole];
+    const rand4 = Math.floor(1000 + Math.random() * 9000);
+    setError('');
+    setForm({
+      name: sample.name,
+      mobile: `${sample.mobilePrefix}${rand4}`,
+      password: 'DemoUser@2026',
+      confirmPassword: 'DemoUser@2026',
+      department: 'Kerala Drug Control Dept.',
+      employee_id: `KL-EMP-${rand4}`,
+      designation: sample.designation,
+      qualification: sample.qualification,
+      licence_number: sample.licence_number,
+      govt_id_type: 'GOVT_EMP_ID',
+      govt_id_number: sample.govt_id_number,
+      admin_auth_code: sample.admin_auth_code,
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,9 +267,18 @@ export default function StaffRegisterPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Step 1: Interactive Role Boxes */}
                 <div>
-                  <label className="block text-xs font-bold text-blue-300 tracking-widest uppercase mb-2.5">
-                    1. Select Your Official Role
-                  </label>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <label className="block text-xs font-bold text-blue-300 tracking-widest uppercase">
+                      1. Select Your Official Role
+                    </label>
+                    <button
+                      type="button"
+                      onClick={handleFillSample}
+                      className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all cursor-pointer"
+                    >
+                      ⚡ Quick-Fill Sample Data ({cfg.title})
+                    </button>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     {(Object.keys(ROLE_CONFIG) as StaffRole[]).map((role) => {
                       const r = ROLE_CONFIG[role];

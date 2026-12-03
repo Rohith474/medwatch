@@ -6,6 +6,27 @@ from apps.drugs.models import Drug, LabResult, Manufacturer, ResultType
 from apps.labs.models import Lab
 
 
+NON_DRUG_KEYWORDS = (
+    'drugs controller', 'licensing', 'licencing', 'authority',
+    'director & sla', 'commissioner', 'name of state', 'sl.no', 's.no',
+    'name of drug', 'batch no',
+)
+
+
+def _is_valid_drug_row(drug_name: str, batch_no: str) -> bool:
+    """Filter out header, directory, and non-medicine rows before staging."""
+    d_low = drug_name.lower().strip()
+    b_low = batch_no.lower().strip()
+    if len(d_low) < 2 or len(b_low) < 2:
+        return False
+    if d_low.isdigit():
+        return False
+    combined = f'{d_low} {b_low}'
+    if any(kw in combined for kw in NON_DRUG_KEYWORDS):
+        return False
+    return True
+
+
 def _detect_result_type(text: str) -> str:
     """Infer official ResultType from CDSCO failure reason / remarks."""
     t = (text or '').lower()
@@ -106,8 +127,8 @@ def parse_cdsco_pdf(pdf_source, source_label: str = 'CDSCO') -> dict:
                     batch_no = cell('batch')
                     if not drug_name or not batch_no:
                         continue
-                    # Skip repeated header rows across pages
-                    if drug_name.lower().startswith('name of drug') or batch_no.lower().startswith('batch'):
+                    # Skip non-drug, directory, or repeated header rows
+                    if not _is_valid_drug_row(drug_name, batch_no):
                         continue
 
                     mfr_name = cell('manufacturer') or 'Unknown Manufacturer'

@@ -350,6 +350,22 @@ export async function importCDSCOPdf(formData: FormData): Promise<CDSCOImportRes
   return data;
 }
 
+export interface CDSCOAutoSyncResult extends CDSCOImportResult {
+  pdfs_found: string[];
+  processed_urls: string[];
+  errors: string[];
+}
+
+export async function autoSyncCDSCO(): Promise<CDSCOAutoSyncResult> {
+  const res = await fetch(`${API}/auth/staff/cdsco-sync/`, {
+    method: 'POST',
+    headers: authHeaders(),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Auto-sync failed');
+  return data;
+}
+
 // ── Citizen Reports (Super Admin & Approver) ──────────────────────────────────
 
 export interface CitizenReportItem {

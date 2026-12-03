@@ -1,6 +1,7 @@
 """
 MEDWATCH Django Settings
 """
+import sys
 from pathlib import Path
 from decouple import config
 
@@ -82,6 +83,14 @@ DATABASES = {
         'PORT': config('DB_PORT', default='5432'),
     }
 }
+
+if 'test' in sys.argv:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': ':memory:',
+        }
+    }
 
 # Auth
 AUTH_USER_MODEL = 'users.User'
