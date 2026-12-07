@@ -1,38 +1,26 @@
 'use client';
-
-const alerts = [
-  "🔴 NSQ FOUND — Paracip 500mg | Batch: CIP2024001 | Cipla Ltd | Kerala DC Order #2024-091",
-  "🔴 SPURIOUS DRUG — Azithral 250mg | Batch: AZT2024099 | Alembic | CDSCO Alert",
-  "🔴 NSQ FOUND — Metformin SR 500mg | Batch: MET2024200 | Sun Pharma | Stop Sale Issued",
-  "⚠️ ADVISORY — Amoxicillin 250mg | Batch: AMX2024311 | Sample Under Testing",
-  "🔴 ADULTERATED — Dolo 650mg | Batch: DOL2024410 | Manufacturer: Unknown | CDSCO Action",
-  "⚠️ MISBRANDED — Cetirizine 10mg | Batch: CET2024501 | Label Non-Compliant | Kerala DC",
-];
+import Link from 'next/link';
+import { useLang } from '@/lib/i18n';
 
 export default function AlertTicker() {
-  const doubled = [...alerts, ...alerts];
+  const { lang } = useLang();
 
   return (
-    <div className="bg-red-700 text-white py-2 overflow-hidden relative z-40 border-b border-red-900">
-      {/* Gradient fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-red-700 to-transparent z-10 pointer-events-none"></div>
-      <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-red-700 to-transparent z-10 pointer-events-none"></div>
-
-      <div className="flex items-center">
-        <div className="flex-shrink-0 bg-red-900 text-white text-xs font-black px-4 py-1 tracking-widest uppercase z-20 mr-3 flex items-center gap-2">
-          <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
-          LIVE ALERT
+    <div className="bg-slate-100 border-b border-slate-200 text-slate-700 py-2 px-4 text-xs">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 truncate">
+          <span className="font-bold uppercase tracking-wider text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded">
+            {lang === 'en' ? 'Recall Notice' : 'മുന്നറിയിപ്പ്'}
+          </span>
+          <span className="truncate">
+            {lang === 'en'
+              ? 'Active NSQ & Spurious drug alerts published by CDSCO & Kerala Drug Control.'
+              : 'CDSCO, കേരള ഡ്രഗ് കൺട്രോൾ എന്നിവ പുറപ്പെടുവിച്ച സജീവ മരുന്ന് മുന്നറിയിപ്പുകൾ.'}
+          </span>
         </div>
-
-        <div className="overflow-hidden flex-1">
-          <div className="ticker-track flex whitespace-nowrap">
-            {doubled.map((alert, i) => (
-              <span key={i} className="text-xs font-medium mr-16 flex-shrink-0 opacity-95">
-                {alert}
-              </span>
-            ))}
-          </div>
-        </div>
+        <Link href="/alerts" className="font-semibold text-slate-900 hover:underline flex-shrink-0">
+          {lang === 'en' ? 'View Alerts →' : 'മുന്നറിയിപ്പുകൾ →'}
+        </Link>
       </div>
     </div>
   );

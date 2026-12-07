@@ -37,14 +37,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.className}>
-      <body className="min-h-screen bg-gray-50 flex flex-col">
+      <body className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
         <LanguageProvider>
           <Navbar />
           <AlertTicker />
           <main className="flex-1">{children}</main>
 
         {/* Footer */}
-        <footer className="bg-gradient-to-r from-[#001a40] to-[#002a60] text-white mt-auto">
+        <footer className="bg-teal-950 text-teal-100 mt-auto border-t border-teal-900">
           <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
             {/* Brand */}
             <div className="md:col-span-2">

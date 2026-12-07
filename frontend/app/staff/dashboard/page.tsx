@@ -1,14 +1,40 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import StaffLayout, { StaffRedirect } from '@/components/StaffLayout';
 import { getDashboardStats, DashboardStats, useStaffSession } from '@/lib/staff-api';
 
-function StatBox({ icon, value, label, color }: { icon: string; value: number | string; label: string; color: string }) {
+function StatCard({
+  label,
+  value,
+  sub,
+  badge,
+  highlight = false,
+}: {
+  label: string;
+  value: number | string;
+  sub: string;
+  badge: string;
+  highlight?: boolean;
+}) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-      <div className="text-3xl mb-2">{icon}</div>
-      <div className={`text-3xl font-black ${color}`}>{value}</div>
-      <div className="text-gray-500 text-sm mt-1">{label}</div>
+    <div
+      className={`bg-white rounded-2xl p-5 transition-all ${
+        highlight
+          ? 'border-2 border-teal-700 shadow-sm'
+          : 'border border-slate-200 shadow-xs'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          {label}
+        </span>
+        <span className="text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-0.5 whitespace-nowrap">
+          {badge}
+        </span>
+      </div>
+      <div className="text-3xl font-bold text-slate-900 tracking-tight">{value}</div>
+      <div className="text-xs text-slate-500 mt-1.5">{sub}</div>
     </div>
   );
 }
@@ -20,7 +46,7 @@ export default function SuperAdminDashboard() {
 
   useEffect(() => {
     if (!ready || !user || user.role !== 'SUPER_ADMIN') return;
-    getDashboardStats().then(setStats).catch(e => setError(e.message));
+    getDashboardStats().then(setStats).catch((e) => setError(e.message));
   }, [ready, user]);
 
   if (!ready) return null;
@@ -29,50 +55,82 @@ export default function SuperAdminDashboard() {
 
   return (
     <StaffLayout user={user}>
-      <div>
-        <div className="mb-6">
-          <h1 className="text-2xl font-black text-gray-800">📊 Super Admin Dashboard</h1>
-          <p className="text-gray-500 text-sm mt-1">Welcome back, {user.name}. Full system overview.</p>
-        </div>
-
+      <div className="max-w-6xl space-y-6">
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6 text-sm">{error}</div>
+          <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">
+            {error}
+          </div>
         )}
 
         {stats ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
-            <StatBox icon="⏳" value={stats.pending_approvals} label="Pending Approvals" color="text-orange-600" />
-            <StatBox icon="🔴" value={stats.live_alerts} label="Live Drug Alerts" color="text-red-600" />
-            <StatBox icon="📋" value={stats.regulations} label="Regulations" color="text-amber-600" />
-            <StatBox icon="🔔" value={stats.notifications_sent} label="Notifications Sent" color="text-blue-600" />
-            <StatBox icon="👥" value={stats.total_staff} label="Total Staff" color="text-purple-600" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <StatCard
+              label="Pending Approvals"
+              value={stats.pending_approvals}
+              sub="Awaiting Approver sign-off"
+              badge={stats.pending_approvals > 0 ? 'Needs review' : 'All clear'}
+              highlight={stats.pending_approvals > 0}
+            />
+            <StatCard
+              label="Live Drug Alerts"
+              value={stats.live_alerts}
+              sub="Active public recall records"
+              badge="Published"
+            />
+            <StatCard
+              label="Regulations"
+              value={stats.regulations}
+              sub="Kerala Gazette circulars"
+              badge="Active"
+            />
+            <StatCard
+              label="Total Staff"
+              value={stats.total_staff}
+              sub={`${stats.notifications_sent} alerts dispatched`}
+              badge="Verified"
+            />
           </div>
         ) : (
-          <div className="grid grid-cols-5 gap-4 mb-8">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="bg-gray-100 rounded-2xl h-28 shimmer-bg animate-pulse"></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="bg-white border border-slate-200 rounded-2xl h-32 animate-pulse" />
             ))}
           </div>
         )}
 
-        {/* Quick links */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[
-            { href: '/staff/drugs', icon: '💊', title: 'Manage Drug List', desc: 'View, search, toggle, or delete all drug records', color: 'border-indigo-200 hover:border-indigo-400' },
-            { href: '/staff/manage', icon: '👥', title: 'Manage & Verify Staff', desc: `${stats?.total_staff ?? '...'} staff accounts (verify, add, delete)`, color: 'border-purple-200 hover:border-purple-400' },
-            { href: '/staff/approve', icon: '✅', title: 'Review Pending Records', desc: `${stats?.pending_approvals ?? '...'} records awaiting approval`, color: 'border-orange-200 hover:border-orange-400' },
-            { href: '/staff/upload', icon: '📦', title: 'Add Drug Record', desc: 'Manually enter a new NSQ/spurious alert', color: 'border-blue-200 hover:border-blue-400' },
-            { href: '/staff/regulations', icon: '📋', title: 'Manage Regulations', desc: 'Publish or delete gazette circulars', color: 'border-amber-200 hover:border-amber-400' },
-            { href: '/staff/notifications', icon: '🔔', title: 'Send Alert Notification', desc: 'Push CRITICAL/STANDARD/ADVISORY alerts', color: 'border-red-200 hover:border-red-400' },
-          ].map(card => (
-            <a key={card.href} href={card.href} className={`bg-white border-2 ${card.color} rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:shadow-md transition-all group`}>
-              <div className="text-3xl group-hover:scale-110 transition-transform">{card.icon}</div>
-              <div>
-                <div className="font-bold text-gray-800">{card.title}</div>
-                <div className="text-gray-500 text-sm mt-0.5">{card.desc}</div>
-              </div>
-            </a>
-          ))}
+        {/* Quick Operations Table-Style Card */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200">
+            <h3 className="text-base font-bold text-slate-900">Department Operations</h3>
+            <p className="text-xs text-slate-500 mt-0.5">Quick access to core Kerala Drug Control workflows</p>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {[
+              { href: '/staff/drugs', title: 'Drug Database', desc: 'View, search, publish/hide, or export all drug records', tag: 'Registry' },
+              { href: '/staff/approve', title: 'Pending Approvals', desc: `${stats?.pending_approvals ?? '...'} staged records awaiting verification`, tag: 'Review' },
+              { href: '/staff/cdsco-import', title: 'CDSCO PDF Import', desc: 'Upload or auto-sync monthly CDSCO NSQ alert PDFs', tag: 'Ingestion' },
+              { href: '/staff/reports', title: 'Citizen Reports', desc: 'Investigate complaints and flag batches to Drug DB', tag: 'Field' },
+              { href: '/staff/manage', title: 'Manage Staff', desc: `${stats?.total_staff ?? '...'} registered department accounts`, tag: 'RBAC' },
+              { href: '/staff/audit-log', title: 'Audit Log', desc: 'View tamper-evident government activity ledger', tag: 'Compliance' },
+            ].map((row) => (
+              <Link
+                key={row.href}
+                href={row.href}
+                className="px-6 py-4 flex items-center justify-between hover:bg-slate-50 transition-colors"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-slate-900">{row.title}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{row.desc}</div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-0.5">
+                    {row.tag}
+                  </span>
+                  <span className="text-slate-400 text-sm">→</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </StaffLayout>

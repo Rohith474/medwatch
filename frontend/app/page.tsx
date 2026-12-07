@@ -1,247 +1,169 @@
 'use client';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { getNotifications, Notification } from '@/lib/api';
 import { useLang } from '@/lib/i18n';
 
-function MedicineBox({ color, label, batch, nsqText }: { color: string; label: string; batch: string; nsqText: string }) {
-  return (
-    <div className="medicine-box p-6 cursor-pointer group mt-2">
-      <div className={`h-20 rounded-lg mb-3 flex items-center justify-center text-white font-bold text-sm ${color} relative overflow-hidden`}>
-        <div className="absolute inset-0 opacity-20 bg-gradient-to-br from-white to-transparent"></div>
-        <div className="text-center z-10">
-          <div className="text-xs opacity-80 mb-1">💊</div>
-          {label}
-        </div>
-      </div>
-      <div className="text-xs text-gray-500 font-mono">Batch: {batch}</div>
-      <div className="mt-2">
-        <span className="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">🔴 {nsqText}</span>
-      </div>
-    </div>
-  );
-}
-
-function StatCard({ value, label, icon, color }: { value: string; label: string; icon: string; color: string }) {
-  return (
-    <div className="stat-card p-6 text-center">
-      <div className="text-4xl mb-2">{icon}</div>
-      <div className={`text-3xl font-black ${color}`}>{value}</div>
-      <div className="text-blue-200 text-sm mt-1">{label}</div>
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const { t } = useLang();
+  const [batchNo, setBatchNo] = useState('');
+  const [drugName, setDrugName] = useState('');
+  const [recentAlerts, setRecentAlerts] = useState<Notification[]>([]);
+  const router = useRouter();
+  const { lang, t } = useLang();
 
-  const recentAlerts = [
-    { name: "Paracip 500mg", batch: "CIP2024001", color: "bg-blue-600" },
-    { name: "Azithral 250mg", batch: "AZT2024099", color: "bg-purple-600" },
-    { name: "Metformin SR", batch: "MET2024200", color: "bg-teal-600" },
-  ];
+  useEffect(() => {
+    getNotifications().then((data) => setRecentAlerts(data.slice(0, 4))).catch(() => {});
+  }, []);
+
+  const handleQuickVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (batchNo.trim()) params.set('batch', batchNo.trim());
+    if (drugName.trim()) params.set('drug', drugName.trim());
+    router.push(`/search?${params.toString()}`);
+  };
 
   return (
-    <div className="min-h-screen">
+    <div className="bg-slate-50 min-h-screen text-slate-900">
+      {/* Clean Hero Section */}
+      <section className="bg-white border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 py-14 md:py-18">
+          <div className="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+            {t('dept_name')}
+          </div>
 
-      {/* HERO */}
-      <section className="relative bg-gradient-to-br from-[#001a40] via-[#003580] to-[#0051a2] text-white overflow-hidden min-h-[88vh] flex items-center">
-        <div className="absolute inset-0 opacity-5" style={{backgroundImage:'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)',backgroundSize:'40px 40px'}}></div>
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight max-w-2xl">
+            {lang === 'en' ? 'Is Your Medicine Safe to Take?' : 'നിങ്ങളുടെ മരുന്ന് സുരക്ഷിതമാണോ?'}
+          </h1>
 
-        {/* Floating pills */}
-        <div className="absolute top-10 left-10 opacity-15 floating-pill">
-          <div className="w-24 h-10 rounded-full border-4 border-blue-400 flex overflow-hidden">
-            <div className="w-1/2 h-full bg-blue-400"></div>
-            <div className="w-1/2 h-full bg-transparent"></div>
-          </div>
-        </div>
-        <div className="absolute top-32 right-20 opacity-15 floating-pill-delay">
-          <div className="w-16 h-7 rounded-full border-4 border-green-400 flex overflow-hidden">
-            <div className="w-1/2 h-full bg-green-400"></div>
-          </div>
-        </div>
-        <div className="absolute bottom-20 left-32 opacity-15 floating-pill-delay2">
-          <div className="w-20 h-8 rounded-full border-4 border-red-400 flex overflow-hidden">
-            <div className="w-1/2 h-full bg-red-400"></div>
-          </div>
-        </div>
-        <div className="absolute bottom-10 right-10 opacity-15 floating-pill">
-          <div className="w-28 h-11 rounded-full border-4 border-yellow-400 flex overflow-hidden">
-            <div className="w-1/2 h-full bg-yellow-400"></div>
-          </div>
-        </div>
+          <p className="text-slate-600 text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
+            {t('search_subtitle')}
+          </p>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-blue-900/50 border border-blue-500/30 rounded-full px-4 py-1.5 text-blue-300 text-xs font-semibold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              {t('home_badge')}
+          {/* Quick Verify Form */}
+          <form
+            onSubmit={handleQuickVerify}
+            className="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 max-w-3xl"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-3">
+              {lang === 'en' ? 'Quick Verify' : 'വേഗത്തിലുള്ള പരിശോധന'}
             </div>
-            <h1 className="text-4xl lg:text-6xl font-black leading-tight mb-4">
-              {t('home_hero_1')}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-300">{t('home_hero_2')}</span>
-            </h1>
-            <p className="text-blue-200 text-lg leading-relaxed mb-8 max-w-lg">
-              {t('home_hero_sub')}
-            </p>
-
-            <form action="/search" className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 mb-6">
-              <div className="text-xs text-blue-300 uppercase tracking-wider mb-3 font-semibold">⚡ {t('home_quick')}</div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input name="batch" type="text" placeholder={t('label_batch')}
-                  className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"/>
-                <input name="drug" type="text" placeholder={t('label_drug')}
-                  className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-blue-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"/>
-                <button type="submit" className="pill-btn bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 px-6 py-3 font-bold text-sm transition-all">
-                  🔍 {t('home_verify_btn')}
-                </button>
-              </div>
-            </form>
-
-            <div className="flex flex-wrap gap-3">
-              <Link href="/search" className="pill-btn bg-red-600 hover:bg-red-500 text-white px-6 py-3 font-semibold text-sm flex items-center gap-2 transition-all">
-                📦 {t('home_scan_box')}
-              </Link>
-              <Link href="/alerts" className="pill-btn bg-transparent border-2 border-white/30 hover:border-white text-white px-6 py-3 font-semibold text-sm flex items-center gap-2 transition-all">
-                🚨 {t('home_view_recalls')}
-              </Link>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <input
+                type="text"
+                value={batchNo}
+                onChange={(e) => setBatchNo(e.target.value)}
+                placeholder={t('label_batch')}
+                className="md:col-span-5 bg-white border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-slate-900"
+              />
+              <input
+                type="text"
+                value={drugName}
+                onChange={(e) => setDrugName(e.target.value)}
+                placeholder={t('label_drug')}
+                className="md:col-span-5 bg-white border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-slate-900"
+              />
+              <button
+                type="submit"
+                className="md:col-span-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {lang === 'en' ? 'Verify' : 'പരിശോധിക്കുക'}
+              </button>
             </div>
-          </div>
+          </form>
 
-          {/* Scanner visual */}
-          <div className="hidden lg:flex justify-center">
-            <div className="relative">
-              <div className="terminal-glow bg-gray-900/80 backdrop-blur-sm border border-cyan-500/30 rounded-3xl p-8 w-80">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <span className="ml-2 text-cyan-400 text-xs font-mono">MEDWATCH v2.0</span>
-                </div>
-                <div className="relative bg-black/50 border-2 border-cyan-500/40 rounded-2xl h-44 mb-4 flex items-center justify-center overflow-hidden">
-                  <div className="scan-line"></div>
-                  <div className="relative bg-white/10 border border-white/20 rounded-xl p-4 text-center">
-                    <div className="text-2xl mb-1">💊</div>
-                    <div className="text-white text-xs font-bold">Paracip 500mg</div>
-                    <div className="text-cyan-300 text-xs font-mono mt-1">Batch: CIP2024001</div>
-                    <div className="mt-2 flex gap-1 justify-center">
-                      {[2,4,3,5,2,4,3,2].map((w, i) => (
-                        <div key={i} className="bg-white/60" style={{width: w*2, height: 24}}></div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="nsq-badge text-white rounded-xl p-3 text-center">
-                  <div className="text-xs opacity-80 mb-1 uppercase tracking-widest">Verification Result</div>
-                  <div className="text-base font-black">🔴 {t('res_NSQ_FOUND')}</div>
-                  <div className="text-xs opacity-80 mt-1">Stop Sale Order Active</div>
-                </div>
-                <div className="mt-4 text-xs font-mono text-green-400 space-y-1">
-                  <div>{'>'} Querying CDSCO Database...</div>
-                  <div>{'>'} Kerala DC Portal: Connected</div>
-                  <div className="text-red-400">{'>'} ALERT: Batch flagged NSQ</div>
-                </div>
-              </div>
-              <div className="floating-pill absolute -top-6 -right-8 bg-blue-500/20 border border-blue-400/40 rounded-full px-3 py-1 text-blue-300 text-xs font-mono">pg_trgm ✓</div>
-              <div className="floating-pill-delay absolute -bottom-4 -left-10 bg-green-500/20 border border-green-400/40 rounded-full px-3 py-1 text-green-300 text-xs font-mono">CDSCO synced</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="bg-gradient-to-r from-[#002060] to-[#003580] py-12">
-        <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-          <StatCard value="14,230+" label={t('home_stat_1')} icon="🔍" color="text-cyan-300" />
-          <StatCard value="387" label={t('home_stat_2')} icon="⚠️" color="text-red-400" />
-          <StatCard value="52" label={t('home_stat_3')} icon="🏥" color="text-green-400" />
-          <StatCard value="2.1M+" label={t('home_stat_4')} icon="🛡️" color="text-yellow-300" />
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-black text-gray-800 mb-3">{t('home_how_title')}</h2>
-            <p className="text-gray-500">{t('home_how_sub')}</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { step:"01", icon:"📦", title:t('home_step1_t'), desc:t('home_step1_d'), color:"from-blue-500 to-blue-700" },
-              { step:"02", icon:"🔍", title:t('home_step2_t'), desc:t('home_step2_d'), color:"from-purple-500 to-purple-700" },
-              { step:"03", icon:"✅", title:t('home_step3_t'), desc:t('home_step3_d'), color:"from-teal-500 to-teal-700" },
-            ].map((item) => (
-              <div key={item.step} className="group">
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-2xl mb-5 group-hover:scale-110 transition-transform`}>{item.icon}</div>
-                  <div className="text-xs font-black text-gray-300 tracking-widest mb-2">STEP {item.step}</div>
-                  <h3 className="text-lg font-bold text-gray-800 mb-3">{item.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link href="/search" className="pill-btn inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-500 hover:to-blue-700 text-white px-8 py-4 font-bold text-sm transition-all shadow-lg shadow-blue-500/30">
-              🛡️ {t('home_verify_cta')}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/search"
+              className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors"
+            >
+              {lang === 'en' ? 'Scan Medicine Box' : 'മരുന്ന് ബോക്സ് സ്കാൻ ചെയ്യുക'}
+            </Link>
+            <Link
+              href="/alerts"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+            >
+              {t('btn_all_recalls')}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* RECENT ALERTS - Medicine Boxes */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-3xl font-black text-gray-800">{t('home_recent_title')}</h2>
-              <p className="text-gray-500 mt-1">{t('home_recent_sub')}</p>
+      {/* Main Content */}
+      <div className="max-w-5xl mx-auto px-4 py-10 space-y-10">
+        {/* Key Metrics */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { label: lang === 'en' ? 'Verified Batches' : 'പരിശോധിച്ച ബാച്ചുകൾ', value: '180+', sub: lang === 'en' ? 'CDSCO & Kerala Labs' : 'CDSCO & കേരള ലാബുകൾ', badge: lang === 'en' ? 'Updated' : 'പുതുക്കിയത്' },
+            { label: lang === 'en' ? 'Districts Covered' : 'ജില്ലകൾ', value: '14', sub: lang === 'en' ? 'Kerala Districts' : 'കേരളത്തിലെ ജില്ലകൾ', badge: lang === 'en' ? 'Connected' : 'ബന്ധിപ്പിച്ചു' },
+            { label: lang === 'en' ? 'Active Alerts' : 'സജീവ മുന്നറിയിപ്പുകൾ', value: String(recentAlerts.length || 1), sub: lang === 'en' ? 'Active Recall Notices' : 'സജീവ അറിയിപ്പുകൾ', badge: lang === 'en' ? 'Live' : 'ലൈവ്' },
+            { label: lang === 'en' ? 'Privacy Standard' : 'സ്വകാര്യത', value: 'DPDP 2023', sub: lang === 'en' ? 'Zero-Log Citizen Search' : 'സുരക്ഷിത തിരയൽ', badge: lang === 'en' ? 'Compliant' : 'സുരക്ഷിതം' },
+          ].map((s) => (
+            <div key={s.label} className="bg-white border border-slate-200 rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {s.label}
+                </span>
+                <span className="text-[10px] font-medium bg-slate-100 border border-slate-200 text-slate-600 px-2 py-0.5 rounded-full">
+                  {s.badge}
+                </span>
+              </div>
+              <div className="text-2xl font-bold text-slate-900">{s.value}</div>
+              <div className="text-xs text-slate-500 mt-1">{s.sub}</div>
             </div>
-            <Link href="/alerts" className="pill-btn bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-5 py-2 text-sm font-semibold transition-all">{t('home_view_all')}</Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {recentAlerts.map((drug) => (
-              <MedicineBox key={drug.batch} color={drug.color} label={drug.name} batch={drug.batch} nsqText={t('res_NSQ_FOUND')} />
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
 
-      {/* RESULT TYPES */}
-      <section className="py-20 bg-gradient-to-br from-gray-900 to-[#001a40] text-white">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-black mb-3">{t('home_res_title')}</h2>
-            <p className="text-blue-300">{t('home_res_sub')}</p>
+        {/* Recent Alerts */}
+        {recentAlerts.length > 0 && (
+          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Recent Active Recalls</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Latest alerts from Kerala Drug Control &amp; CDSCO</p>
+              </div>
+              <Link href="/alerts" className="text-xs font-semibold text-slate-700 hover:text-slate-900">
+                View All →
+              </Link>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {recentAlerts.map((a) => (
+                <div key={a.id} className="px-6 py-4 flex items-start justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-semibold text-slate-900">{a.title}</div>
+                    <div className="text-xs text-slate-500 mt-0.5 line-clamp-1">{a.body}</div>
+                  </div>
+                  <span className="text-[11px] font-semibold uppercase bg-slate-100 border border-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full flex-shrink-0">
+                    {a.severity}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-4">
+        )}
+
+        {/* 6 Official Verdict Stamps */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6">
+          <h2 className="text-base font-bold text-slate-900">6 Official Verdict Stamps</h2>
+          <p className="text-xs text-slate-500 mt-0.5 mb-5">MEDWATCH never displays &quot;PASS&quot; — absence of a record is not a quality clearance.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              { badge: `🔴 ${t('res_NSQ_FOUND')}`, desc: t('res_NSQ_SEV'), bg:"from-red-900/60 to-red-800/40", border:"border-red-700" },
-              { badge: `🔴 ${t('res_SPURIOUS_DRUG')}`, desc: t('res_SPURIOUS_SEV'), bg:"from-orange-900/60 to-orange-800/40", border:"border-orange-700" },
-              { badge: `🔴 ${t('res_ADULTERATED')}`, desc: t('res_ADULTERATED_SEV'), bg:"from-yellow-900/60 to-yellow-800/40", border:"border-yellow-700" },
-              { badge: `🔴 ${t('res_MISBRANDED')}`, desc: t('res_MISBRANDED_SEV'), bg:"from-pink-900/60 to-pink-800/40", border:"border-pink-700" },
-              { badge: `🟡 ${t('res_NO_ADVERSE_REPORT')}`, desc: t('res_NO_ADVERSE_SEV'), bg:"from-yellow-900/40 to-amber-900/40", border:"border-amber-700" },
-              { badge: `⚪ ${t('res_DATA_UNAVAILABLE')}`, desc: t('res_DATA_UNAVAILABLE_SEV'), bg:"from-gray-800/60 to-gray-700/40", border:"border-gray-600" },
-            ].map((item) => (
-              <div key={item.badge} className={`bg-gradient-to-br ${item.bg} border ${item.border} rounded-2xl p-5`}>
-                <div className="text-sm font-black mb-1">{item.badge}</div>
-                <div className="text-gray-300 text-xs leading-relaxed">{item.desc}</div>
+              { code: 'NSQ FOUND', desc: 'Batch failed official laboratory quality testing.' },
+              { code: 'SPURIOUS DRUG', desc: 'Counterfeit or imitation product identified.' },
+              { code: 'ADULTERATED', desc: 'Contains harmful or substituted ingredients.' },
+              { code: 'MISBRANDED', desc: 'Incorrect label, expiry, or manufacturer claim.' },
+              { code: 'NO ADVERSE REPORT FOUND', desc: 'Not in any failed list (not a quality clearance).' },
+              { code: 'DATA UNAVAILABLE', desc: 'Insufficient input to match a batch record.' },
+            ].map((v) => (
+              <div key={v.code} className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                <div className="text-xs font-bold text-slate-900 tracking-wide">{v.code}</div>
+                <div className="text-xs text-slate-600 mt-1 leading-relaxed">{v.desc}</div>
               </div>
             ))}
           </div>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 bg-blue-600 text-white text-center">
-        <div className="max-w-2xl mx-auto px-6">
-          <div className="text-5xl mb-4">🛡️</div>
-          <h2 className="text-3xl font-black mb-4">{t('home_cta_title')}</h2>
-          <p className="text-blue-100 mb-8">{t('home_cta_sub')}</p>
-          <Link href="/search" className="pill-btn inline-block bg-white text-blue-700 hover:bg-blue-50 px-10 py-4 font-black text-lg transition-all shadow-xl">
-            🔍 {t('home_cta_btn')}
-          </Link>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

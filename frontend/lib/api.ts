@@ -41,7 +41,7 @@ export async function searchDrug(batch_number: string, drug_name: string): Promi
   const res = await fetch(`${API_BASE}/api/v1/search/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ batch_number, drug_name }),
+    body: JSON.stringify({ batch_no: batch_number, batch_number, drug_name }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

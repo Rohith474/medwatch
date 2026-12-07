@@ -88,25 +88,24 @@ function ReportFormContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001a40] via-[#002a60] to-[#001a40] py-12 px-4">
+    <div className="min-h-screen bg-slate-50 py-10 px-4 text-slate-900">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-red-900/40 border border-red-500/40 rounded-full px-4 py-1.5 text-red-300 text-xs font-semibold uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 bg-red-400 rounded-full animate-pulse" />
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 rounded-full px-3.5 py-1 text-teal-800 text-xs font-semibold mb-3">
             {t('rpt_badge')}
           </div>
-          <h1 className="text-3xl md:text-4xl font-black text-white mb-2">
-            {t('rpt_title_1')} <span className="text-red-400">{t('rpt_title_2')}</span>
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">
+            {t('rpt_title_1')} {t('rpt_title_2')}
           </h1>
-          <p className="text-blue-200 text-sm max-w-lg mx-auto">
+          <p className="text-slate-500 text-sm">
             {t('rpt_subtitle')}
           </p>
         </div>
 
         {/* Track Existing Report Card */}
-        <div className="bg-gray-900/80 backdrop-blur-md border border-cyan-500/30 rounded-3xl p-5 md:p-6 mb-6 shadow-xl">
-          <div className="text-xs font-black text-cyan-300 uppercase tracking-widest mb-2.5">
-            🔎 {t('rpt_track_title')}
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 mb-6 shadow-xs">
+          <div className="text-xs font-semibold text-teal-800 uppercase tracking-wider mb-2.5">
+            {t('rpt_track_title')}
           </div>
           <form onSubmit={handleTrack} className="flex flex-col sm:flex-row gap-2.5">
             <input
@@ -114,12 +113,12 @@ function ReportFormContent() {
               value={trackRef}
               onChange={(e) => setTrackRef(e.target.value)}
               placeholder="Enter Reference Code (e.g. MW-RPT-2)"
-              className="flex-1 bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-white font-mono text-sm placeholder-blue-300/60"
+              className="flex-1 bg-white border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-4 py-2.5 text-slate-900 font-mono text-sm"
             />
             <button
               type="submit"
               disabled={trackLoading}
-              className="pill-btn bg-cyan-500 hover:bg-cyan-400 text-gray-950 px-6 py-2.5 text-sm font-black disabled:opacity-50"
+              className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer transition-colors"
             >
               {trackLoading ? 'Checking...' : t('rpt_track_btn')}
             </button>
