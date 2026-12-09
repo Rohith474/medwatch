@@ -47,13 +47,9 @@ export default function StaffLoginPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    try {
+    try {  
       const res = await staffLogin(mobile, password);
       saveSession(res.access, res.user);
-      if (res.must_change_password) {
-        router.push('/staff/change-password');
-        return;
-      }
       router.push(ROLE_REDIRECT[res.user.role] || '/staff/dashboard');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Login failed');

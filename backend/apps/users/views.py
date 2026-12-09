@@ -872,12 +872,20 @@ class StaffCDSCOAutoSyncView(APIView):
                 f"Imported: {result['imported_count']}, Skipped: {result['skipped_count']}"
             ),
         )
-        return Response({
-            'message': (
-                f"Checked cdsco.gov.in ({len(result['processed_urls'])} PDF(s) parsed). "
+        processed_count = len(result['processed_urls'])
+        if processed_count == 0:
+            message = (
+                "No NSQ PDF links were found on cdsco.gov.in alert pages. "
+                "Please use Option 1 (Upload PDF File) or Option 2 (Direct PDF URL) below."
+            )
+        else:
+            message = (
+                f"Checked cdsco.gov.in ({processed_count} PDF(s) parsed). "
                 f"Imported {result['imported_count']} new record(s) into staging, "
                 f"{result['skipped_count']} duplicate(s) skipped."
-            ),
+            )
+        return Response({
+            'message': message,
             **result,
         })
 
