@@ -59,11 +59,11 @@ export default function ApprovePage() {
       <div>
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-black text-gray-800">✅ Pending Approvals</h1>
-            <p className="text-gray-500 text-sm mt-1">Review drug test records submitted by uploaders before they go live.</p>
+            <h1 className="text-2xl font-bold text-slate-950">Pending Approvals</h1>
+            <p className="text-slate-500 text-sm mt-1">Review drug test records submitted by uploaders before they go live.</p>
           </div>
-          <button onClick={fetchPending} className="pill-btn bg-blue-600 text-white px-4 py-2 text-sm font-bold">
-            🔄 Refresh
+          <button onClick={fetchPending} className="rounded-full bg-slate-950 hover:bg-slate-800 text-white px-4 py-2 text-xs font-semibold transition-colors cursor-pointer">
+            Refresh
           </button>
         </div>
 
@@ -108,16 +108,16 @@ export default function ApprovePage() {
                     <button
                       onClick={() => handleAction(r.id, 'approve')}
                       disabled={acting === r.id}
-                      className="pill-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm font-bold disabled:opacity-50"
+                      className="rounded-full bg-cyan-600 hover:bg-cyan-700 text-white px-5 py-2 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      {acting === r.id ? '...' : '✅ Approve'}
+                      {acting === r.id ? '...' : 'Approve'}
                     </button>
                     <button
                       onClick={() => handleAction(r.id, 'reject')}
                       disabled={acting === r.id}
-                      className="pill-btn bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-sm font-bold disabled:opacity-50"
+                      className="rounded-full bg-white hover:bg-red-50 text-red-700 border border-red-200 px-5 py-2 text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      {acting === r.id ? '...' : '❌ Reject'}
+                      {acting === r.id ? '...' : 'Reject'}
                     </button>
                   </div>
                 </div>

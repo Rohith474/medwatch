@@ -91,7 +91,7 @@ function ReportFormContent() {
     <div className="min-h-screen bg-slate-50 py-10 px-4 text-slate-900">
       <div className="max-w-3xl mx-auto">
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 rounded-full px-3.5 py-1 text-teal-800 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 rounded-full px-3.5 py-1 text-cyan-800 text-xs font-semibold mb-3">
             {t('rpt_badge')}
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-1">
@@ -104,7 +104,7 @@ function ReportFormContent() {
 
         {/* Track Existing Report Card */}
         <div className="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 mb-6 shadow-xs">
-          <div className="text-xs font-semibold text-teal-800 uppercase tracking-wider mb-2.5">
+          <div className="text-xs font-semibold text-cyan-800 uppercase tracking-wider mb-2.5">
             {t('rpt_track_title')}
           </div>
           <form onSubmit={handleTrack} className="flex flex-col sm:flex-row gap-2.5">
@@ -113,12 +113,12 @@ function ReportFormContent() {
               value={trackRef}
               onChange={(e) => setTrackRef(e.target.value)}
               placeholder="Enter Reference Code (e.g. MW-RPT-2)"
-              className="flex-1 bg-white border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-4 py-2.5 text-slate-900 font-mono text-sm"
+              className="flex-1 bg-white border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-4 py-2.5 text-slate-900 font-mono text-sm"
             />
             <button
               type="submit"
               disabled={trackLoading}
-              className="rounded-xl bg-teal-700 hover:bg-teal-800 text-white px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer transition-colors"
+              className="rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white px-6 py-2.5 text-sm font-semibold disabled:opacity-50 cursor-pointer transition-colors"
             >
               {trackLoading ? 'Checking...' : t('rpt_track_btn')}
             </button>

@@ -67,7 +67,7 @@ export default function StaffLoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2.5 mb-2">
-            <span className="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-black text-base">
+            <span className="w-8 h-8 rounded-lg bg-cyan-700 text-white flex items-center justify-center font-black text-base">
               +
             </span>
             <span className="text-xl font-bold tracking-tight text-slate-900">MEDWATCH</span>
@@ -94,7 +94,7 @@ export default function StaffLoginPage() {
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="9000000001"
                 required
-                className="w-full border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
+                className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
               />
             </div>
 
@@ -108,7 +108,7 @@ export default function StaffLoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
+                className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
               />
             </div>
 
@@ -121,37 +121,11 @@ export default function StaffLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-teal-700 hover:bg-teal-800 text-white rounded-xl py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+              className="w-full bg-cyan-700 hover:bg-cyan-800 text-white rounded-xl py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          {/* Quick-Fill Demo Role Selector */}
-          <div className="mt-6 pt-5 border-t border-slate-100">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2.5 text-center">
-              Quick-Fill Demo Role
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {Object.entries(ROLE_LABELS).map(([role, label]) => {
-                const isSelected = selectedRole === role;
-                return (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => handleSelectRole(role)}
-                    className={`px-3 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-teal-700 text-white border-teal-700'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
           {/* Link to Registration */}
           <div className="mt-5 pt-4 border-t border-slate-100 text-center">

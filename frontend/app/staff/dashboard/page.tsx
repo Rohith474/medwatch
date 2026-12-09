@@ -21,7 +21,7 @@ function StatCard({
     <div
       className={`bg-white rounded-2xl p-5 transition-all ${
         highlight
-          ? 'border-2 border-teal-700 shadow-sm'
+          ? 'border-2 border-cyan-700 shadow-sm'
           : 'border border-slate-200 shadow-xs'
       }`}
     >

@@ -190,47 +190,28 @@ export default function StaffRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001a40] via-[#002a60] to-[#001a40] py-10 px-4">
-      <div
-        className="fixed inset-0 opacity-5 pointer-events-none"
-        style={{ backgroundImage: 'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize: '40px 40px' }}
-      />
-
-      <div className="relative z-10 max-w-2xl mx-auto">
+    <div className="min-h-screen bg-slate-50 py-10 px-4 text-slate-900">
+      <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <div className="relative w-10 h-10">
-              <div className="w-10 h-5 bg-blue-400 rounded-full absolute top-0" />
-              <div className="w-10 h-5 bg-blue-700 rounded-full absolute bottom-0" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-0.5 h-10 bg-white opacity-50" />
-              </div>
-            </div>
-            <div className="text-left">
-              <div>
-                <span className="text-xl font-black text-blue-200">MED</span>
-                <span className="text-xl font-black text-white">WATCH</span>
-              </div>
-              <div className="text-[10px] text-blue-400 tracking-widest uppercase">Kerala Drug Control Dept.</div>
-            </div>
+          <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            Kerala Drug Control Dept.
           </div>
-          <h1 className="text-2xl font-black text-white">Official Staff Registration</h1>
-          <p className="text-blue-300 text-sm mt-1">
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-slate-950">
+            Official Staff Registration
+          </h1>
+          <p className="text-slate-500 text-sm mt-1">
             Apply for portal access by submitting your government credentials &amp; certificates
           </p>
         </div>
 
-        <div className="bg-gray-900/85 backdrop-blur-md border border-cyan-500/20 rounded-3xl overflow-hidden shadow-2xl">
-          {/* Terminal Bar */}
-          <div className="bg-black/40 px-6 py-3 flex items-center justify-between border-b border-cyan-900/30">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-2 text-cyan-400 text-xs font-mono">staff-register.exe — Credential Verification</span>
-            </div>
-            <Link href="/staff/login" className="text-xs text-blue-300 hover:text-cyan-300 font-semibold">
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+          {/* Top Bar */}
+          <div className="bg-slate-50 px-6 py-3.5 flex items-center justify-between border-b border-slate-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Credential Verification
+            </span>
+            <Link href="/staff/login" className="text-xs text-cyan-700 hover:text-cyan-800 font-semibold">
               ← Back to Login
             </Link>
           </div>
@@ -238,45 +219,49 @@ export default function StaffRegisterPage() {
           <div className="p-6 md:p-8">
             {successMsg ? (
               <div className="text-center py-8 space-y-4">
-                <div className="text-5xl">{autoVerified ? '👑' : '📋'}</div>
-                <h2 className="text-xl font-black text-green-400">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 font-black text-xl">
+                  ✓
+                </div>
+                <h2 className="text-xl font-bold text-slate-950">
                   {autoVerified ? 'Super Admin Account Activated!' : 'Application Submitted!'}
                 </h2>
-                <p className="text-blue-200 text-sm max-w-md mx-auto leading-relaxed">{successMsg}</p>
+                <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">{successMsg}</p>
                 {autoVerified ? (
-                  <div className="bg-green-900/30 border border-green-700/50 rounded-2xl p-4 text-xs text-green-300 max-w-md mx-auto font-mono">
-                    ✅ Status: VERIFIED &amp; ACTIVE (FULL CONTROL)<br />
+                  <div className="bg-cyan-50 border border-cyan-200 rounded-xl p-4 text-xs text-cyan-800 max-w-md mx-auto font-medium">
+                    Status: VERIFIED &amp; ACTIVE (FULL CONTROL)
+                    <br />
                     You can log in right now to access the Admin Dashboard.
                   </div>
                 ) : (
-                  <div className="bg-yellow-900/30 border border-yellow-700/50 rounded-2xl p-4 text-xs text-yellow-300 max-w-md mx-auto font-mono">
-                    ⏳ Status: PENDING SUPER ADMIN VERIFICATION<br />
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 max-w-md mx-auto font-medium">
+                    Status: PENDING SUPER ADMIN VERIFICATION
+                    <br />
                     You will be able to log in once your licence &amp; certificates are verified.
                   </div>
                 )}
                 <div className="pt-4">
                   <Link
                     href="/staff/login"
-                    className="inline-block pill-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-3 font-bold text-sm"
+                    className="inline-block rounded-full bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-3 font-semibold text-sm transition-colors"
                   >
-                    🔐 Go to Staff Login
+                    Go to Staff Login →
                   </Link>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Step 1: Interactive Role Boxes */}
+                {/* Step 1: Role Selection */}
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <label className="block text-xs font-bold text-blue-300 tracking-widest uppercase">
+                    <label className="block text-xs font-bold text-slate-700 tracking-wider uppercase">
                       1. Select Your Official Role
                     </label>
                     <button
                       type="button"
                       onClick={handleFillSample}
-                      className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 text-xs font-semibold transition-colors cursor-pointer"
                     >
-                      ⚡ Quick-Fill Sample Data ({cfg.title})
+                      Quick-Fill Sample Data ({cfg.title})
                     </button>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -288,84 +273,79 @@ export default function StaffRegisterPage() {
                           key={role}
                           type="button"
                           onClick={() => setSelectedRole(role)}
-                          className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer border-2 ${
-                            active ? 'scale-[1.02] shadow-lg' : 'opacity-70 hover:opacity-100'
+                          className={`text-left rounded-xl p-3.5 transition-colors cursor-pointer border ${
+                            active
+                              ? 'bg-cyan-50 border-cyan-600 ring-1 ring-cyan-600'
+                              : 'bg-white border-slate-200 hover:border-slate-300'
                           }`}
-                          style={{
-                            background: active ? `${r.color}30` : `${r.color}12`,
-                            borderColor: active ? r.color : `${r.color}40`,
-                          }}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-lg">{r.badge}</span>
-                            {active && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
-                                SELECTED
-                              </span>
-                            )}
+                            <span className="text-xs font-bold uppercase tracking-wider text-cyan-700">
+                              {active ? 'Selected' : 'Role'}
+                            </span>
                           </div>
-                          <div className="font-bold text-sm text-white">{r.title}</div>
-                          <div className="text-[11px] text-blue-300">{r.subtitle}</div>
+                          <div className="font-bold text-sm text-slate-950">{r.title}</div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">{r.subtitle}</div>
                         </button>
                       );
                     })}
                   </div>
 
                   {/* Regulation Box for Selected Role */}
-                  <div className="mt-3 bg-black/30 border border-cyan-800/40 rounded-xl p-3.5 text-xs text-blue-200 leading-relaxed">
-                    <span className="text-cyan-400 font-bold uppercase tracking-wider">⚖️ Eligibility &amp; Regulations ({cfg.title}): </span>
+                  <div className="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 leading-relaxed">
+                    <span className="text-slate-900 font-bold uppercase tracking-wider">Eligibility &amp; Regulations ({cfg.title}): </span>
                     {cfg.regulation}
                   </div>
                 </div>
 
                 {/* Step 2: Account Details */}
                 <div>
-                  <label className="block text-xs font-bold text-blue-300 tracking-widest uppercase mb-2.5">
+                  <label className="block text-xs font-bold text-slate-700 tracking-wider uppercase mb-2.5">
                     2. Personal &amp; Login Details
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Full Name *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
                       <input
                         type="text"
                         required
                         value={form.name}
                         onChange={e => setForm({ ...form, name: e.target.value })}
                         placeholder="Dr. Ananya Nair"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Mobile Number *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
                       <input
                         type="tel"
                         required
                         value={form.mobile}
                         onChange={e => setForm({ ...form, mobile: e.target.value })}
                         placeholder="10-digit mobile"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Password (min 8 chars) *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Password (min 8 chars) *</label>
                       <input
                         type="password"
                         required
                         value={form.password}
                         onChange={e => setForm({ ...form, password: e.target.value })}
                         placeholder="Create password"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Confirm Password *</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password *</label>
                       <input
                         type="password"
                         required
                         value={form.confirmPassword}
                         onChange={e => setForm({ ...form, confirmPassword: e.target.value })}
                         placeholder="Re-enter password"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       />
                     </div>
                   </div>
@@ -373,12 +353,12 @@ export default function StaffRegisterPage() {
 
                 {/* Step 3: Official Credentials & Certificates */}
                 <div>
-                  <label className="block text-xs font-bold text-blue-300 tracking-widest uppercase mb-2.5">
+                  <label className="block text-xs font-bold text-slate-700 tracking-wider uppercase mb-2.5">
                     3. Official Certificates &amp; Credentials
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Employee ID {isReq('employee_id') && '*'}
                       </label>
                       <input
@@ -387,11 +367,11 @@ export default function StaffRegisterPage() {
                         value={form.employee_id}
                         onChange={e => setForm({ ...form, employee_id: e.target.value })}
                         placeholder="e.g. KL-DC-2024-105"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Designation {isReq('designation') ? '*' : '(Optional)'}
                       </label>
                       <input
@@ -400,11 +380,11 @@ export default function StaffRegisterPage() {
                         value={form.designation}
                         onChange={e => setForm({ ...form, designation: e.target.value })}
                         placeholder="e.g. Drug Inspector / Lab Officer"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         Qualification {isReq('qualification') ? '*' : '(Optional)'}
                       </label>
                       <input
@@ -413,11 +393,11 @@ export default function StaffRegisterPage() {
                         value={form.qualification}
                         onChange={e => setForm({ ...form, qualification: e.target.value })}
                         placeholder="e.g. B.Pharm / M.Pharm / D.Pharm"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">
                         {cfg.credentialLabel} {isReq('licence_number') && '*'}
                       </label>
                       <input
@@ -426,16 +406,16 @@ export default function StaffRegisterPage() {
                         value={form.licence_number}
                         onChange={e => setForm({ ...form, licence_number: e.target.value })}
                         placeholder={cfg.credentialPlaceholder}
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm"
                       />
-                      <span className="text-[10px] text-blue-400">{cfg.credentialHint}</span>
+                      <span className="text-[11px] text-slate-500 mt-0.5 block">{cfg.credentialHint}</span>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Govt ID Type</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Govt ID Type</label>
                       <select
                         value={form.govt_id_type}
                         onChange={e => setForm({ ...form, govt_id_type: e.target.value })}
-                        className="w-full bg-gray-800 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white text-sm"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 text-sm"
                       >
                         <option value="GOVT_EMP_ID">Govt Employee ID Card</option>
                         <option value="AADHAAR">Aadhaar Card</option>
@@ -443,21 +423,21 @@ export default function StaffRegisterPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-blue-300 mb-1">Govt ID Number</label>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1">Govt ID Number</label>
                       <input
                         type="text"
                         value={form.govt_id_number}
                         onChange={e => setForm({ ...form, govt_id_number: e.target.value })}
                         placeholder="ID number for verification"
-                        className="w-full bg-white/10 border border-white/20 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-slate-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm"
                       />
                     </div>
                   </div>
 
                   {selectedRole === 'SUPER_ADMIN' && (
-                    <div className="mt-4 bg-blue-950/60 border border-blue-500/40 rounded-2xl p-4">
-                      <label className="block text-xs font-bold text-cyan-300 uppercase tracking-wider mb-1">
-                        🔐 Department Master Authorization Code *
+                    <div className="mt-4 bg-cyan-50 border border-cyan-200 rounded-xl p-4">
+                      <label className="block text-xs font-bold text-cyan-800 uppercase tracking-wider mb-1">
+                        Department Master Authorization Code *
                       </label>
                       <input
                         type="password"
@@ -465,32 +445,32 @@ export default function StaffRegisterPage() {
                         value={form.admin_auth_code}
                         onChange={e => setForm({ ...form, admin_auth_code: e.target.value })}
                         placeholder="Enter Department Authorization Code"
-                        className="w-full bg-black/40 border border-blue-400/40 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm placeholder-blue-400/50"
+                        className="w-full bg-white border border-cyan-300 focus:border-cyan-600 focus:outline-none rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm"
                       />
-                      <span className="text-[11px] text-blue-300 mt-1 block">
-                        Required for Full Control Super Admin registration (Dev code: <code className="text-cyan-300">KDC-ADMIN-2024</code>)
+                      <span className="text-[11px] text-cyan-800 mt-1 block">
+                        Required for Full Control Super Admin registration (Dev code: <code className="font-bold">KDC-ADMIN-2024</code>)
                       </span>
                     </div>
                   )}
                 </div>
 
                 {error && (
-                  <div className="bg-red-900/40 border border-red-700 text-red-300 rounded-xl px-4 py-3 text-sm font-mono">
-                    ⚠️ {error}
+                  <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-xs font-medium">
+                    {error}
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full pill-btn bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white py-3.5 font-black text-sm shadow-lg shadow-cyan-500/20 disabled:opacity-50"
+                  className="w-full rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white py-3 font-semibold text-sm transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  {loading ? 'Submitting Application...' : `📝 Submit ${cfg.title} Application`}
+                  {loading ? 'Submitting Application...' : `Submit ${cfg.title} Application`}
                 </button>
 
-                <div className="text-center text-xs text-blue-300">
+                <div className="text-center text-xs text-slate-500">
                   Already verified?{' '}
-                  <Link href="/staff/login" className="text-cyan-400 hover:underline font-bold">
+                  <Link href="/staff/login" className="text-cyan-700 hover:underline font-semibold">
                     Login to Staff Portal →
                   </Link>
                 </div>

@@ -111,7 +111,7 @@ export default function SearchPage() {
                   value={batchNo}
                   onChange={(e) => setBatchNo(e.target.value)}
                   placeholder="e.g. CIP2024001"
-                  className="w-full border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
+                  className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
                 />
               </div>
               <div>
@@ -123,7 +123,7 @@ export default function SearchPage() {
                   value={drugName}
                   onChange={(e) => setDrugName(e.target.value)}
                   placeholder="e.g. Paracip 500"
-                  className="w-full border border-slate-300 focus:border-teal-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
+                  className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
                 />
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function SearchPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {loading ? 'Checking...' : t('btn_verify_now')}
               </button>

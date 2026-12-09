@@ -66,10 +66,10 @@ export default function StaffLayout({ children, user }: { children: React.ReactN
   return (
     <div className="min-h-screen bg-slate-50 flex text-slate-900">
       {/* Sidebar — Deep Medical Teal */}
-      <aside className="w-60 bg-teal-950 text-white flex flex-col flex-shrink-0 border-r border-teal-900">
+      <aside className="w-60 bg-cyan-950 text-white flex flex-col flex-shrink-0 border-r border-cyan-900">
         {/* Brand */}
-        <div className="h-16 px-5 flex items-center gap-2.5 border-b border-teal-900">
-          <span className="w-6 h-6 rounded-md bg-teal-500 text-white flex items-center justify-center font-black text-sm">
+        <div className="h-16 px-5 flex items-center gap-2.5 border-b border-cyan-900">
+          <span className="w-6 h-6 rounded-md bg-cyan-500 text-white flex items-center justify-center font-black text-sm">
             +
           </span>
           <Link href="/" className="text-sm font-bold tracking-wider uppercase text-white">
@@ -87,8 +87,8 @@ export default function StaffLayout({ children, user }: { children: React.ReactN
                 href={item.href}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-teal-800/70 text-white border border-teal-600/50'
-                    : 'text-teal-200/80 hover:text-white hover:bg-teal-900/60'
+                    ? 'bg-cyan-800/70 text-white border border-cyan-600/50'
+                    : 'text-cyan-200/80 hover:text-white hover:bg-cyan-900/60'
                 }`}
               >
                 <span>{item.label}</span>

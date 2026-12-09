@@ -104,7 +104,7 @@ export default function AuditLogPage() {
               )
             }
             disabled={visibleLogs.length === 0}
-            className="pill-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
+            className="pill-btn bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
           >
             📥 Export CSV ({visibleLogs.length})
           </button>

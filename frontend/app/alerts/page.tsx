@@ -1,6 +1,5 @@
 import { getNotifications, Notification } from '@/lib/api';
 import Link from 'next/link';
-import EnableAlertsButton from '@/components/EnableAlertsButton';
 import { T } from '@/lib/i18n';
 
 function formatSafeDate(val?: string) {
@@ -33,7 +32,7 @@ export default async function AlertsPage() {
       <section className="bg-white border-b border-slate-200 py-10 px-4">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+            <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
               <T k="alerts_badge" />
             </div>
             <h1 className="text-2xl md:text-3xl font-bold text-slate-900">
@@ -42,9 +41,6 @@ export default async function AlertsPage() {
             <p className="text-sm text-slate-500 mt-1 max-w-2xl">
               <T k="alerts_sub" />
             </p>
-          </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <EnableAlertsButton />
           </div>
         </div>
       </section>
@@ -89,7 +85,7 @@ export default async function AlertsPage() {
                   </div>
                   <Link
                     href="/search"
-                    className="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold whitespace-nowrap self-start transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-semibold whitespace-nowrap self-start transition-colors"
                   >
                     Verify Batch →
                   </Link>

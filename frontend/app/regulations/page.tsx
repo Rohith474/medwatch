@@ -20,7 +20,7 @@ export default async function RegulationsPage() {
       {/* Clean Header */}
       <section className="bg-white border-b border-slate-200 py-10 px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+          <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
             <T k="reg_official" />
           </div>
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900">
@@ -44,7 +44,7 @@ export default async function RegulationsPage() {
               <div key={reg.id || idx} className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                    <span className="font-semibold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2.5 py-0.5 rounded-full">
                       Circular #{idx + 1}
                     </span>
                     {dateStr && <span className="text-slate-500">{dateStr}</span>}
@@ -60,7 +60,7 @@ export default async function RegulationsPage() {
                     href={reg.pdf_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold whitespace-nowrap self-start transition-colors"
+                    className="px-4 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-semibold whitespace-nowrap self-start transition-colors"
                   >
                     Open Document →
                   </a>

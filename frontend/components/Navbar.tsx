@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import EnableAlertsButton from './EnableAlertsButton';
 import { useLang } from '@/lib/i18n';
 
 export default function Navbar() {
@@ -28,30 +27,31 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
-          <span className="w-7 h-7 rounded-lg bg-teal-700 text-white flex items-center justify-center font-black text-sm">
-            +
-          </span>
+          <svg className="w-7 h-7 text-cyan-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 3h6v3H9z" />
+            <path d="M7 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+            <path d="M12 11v6M9 14h6" />
+          </svg>
           <div className="leading-none">
-            <span className="text-base font-bold tracking-tight text-slate-900">MEDWATCH</span>
-            <div className="text-[10px] text-slate-500 font-medium tracking-wide uppercase mt-0.5">
+            <span className="text-lg font-black italic tracking-tight text-slate-950">MEDWATCH</span>
+            <div className="text-[9px] text-slate-500 font-semibold tracking-widest uppercase mt-0.5">
               Kerala Drug Control
             </div>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-6">
           {links.map((l) => {
             const active = pathname === l.href;
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? 'text-teal-700 border-b-2 border-teal-700 font-semibold'
-                    : 'text-slate-600 hover:text-teal-700'
-                }`}
+                className={`py-2 text-sm font-medium transition-colors ${active
+                    ? 'text-cyan-600 border-b-2 border-cyan-600 font-semibold'
+                    : 'text-slate-700 hover:text-cyan-600'
+                  }`}
               >
                 {l.label}
               </Link>
@@ -64,14 +64,13 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLang}
-            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-full bg-white hover:border-cyan-500 border border-slate-200 text-xs font-bold text-slate-800 transition-colors cursor-pointer"
           >
             {lang === 'en' ? 'ML' : 'EN'}
           </button>
-          <EnableAlertsButton compact />
           <Link
             href="/staff/login"
-            className="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors"
+            className="px-4 py-2 rounded-full bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition-colors"
           >
             Staff Portal
           </Link>
@@ -99,9 +98,8 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               onClick={() => setMenuOpen(false)}
-              className={`px-3 py-2 rounded-lg font-medium ${
-                pathname === l.href ? 'bg-teal-700 text-white' : 'text-slate-700 hover:bg-teal-50'
-              }`}
+              className={`px-3 py-2 rounded-lg font-medium ${pathname === l.href ? 'bg-cyan-600 text-white' : 'text-slate-700 hover:bg-cyan-50'
+                }`}
             >
               {l.label}
             </Link>
@@ -121,7 +119,6 @@ export default function Navbar() {
             >
               {lang === 'en' ? 'മലയാളം (ML)' : 'English (EN)'}
             </button>
-            <EnableAlertsButton compact />
           </div>
         </div>
       )}

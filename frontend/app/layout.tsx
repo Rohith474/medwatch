@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import AlertTicker from "@/components/AlertTicker";
 import { LanguageProvider } from "@/lib/i18n";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -40,76 +39,85 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
         <LanguageProvider>
           <Navbar />
-          <AlertTicker />
           <main className="flex-1">{children}</main>
 
         {/* Footer */}
-        <footer className="bg-teal-950 text-teal-100 mt-auto border-t border-teal-900">
-          <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
-            {/* Brand */}
-            <div className="md:col-span-2">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="relative w-10 h-10 flex-shrink-0">
-                  <div className="w-10 h-5 bg-blue-400 rounded-full absolute top-0"></div>
-                  <div className="w-10 h-5 bg-blue-600 rounded-full absolute bottom-0"></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-0.5 h-10 bg-white opacity-50"></div>
+        <footer className="bg-cyan-700 text-cyan-50 mt-auto border-t border-cyan-600">
+          <div className="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-12 gap-8">
+            {/* Brand & Mission */}
+            <div className="md:col-span-5 space-y-4">
+              <div className="flex items-center gap-2.5">
+                <svg className="w-7 h-7 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 3h6v3H9z" />
+                  <path d="M7 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+                  <path d="M12 11v6M9 14h6" />
+                </svg>
+                <div className="leading-none">
+                  <span className="text-lg font-black italic tracking-tight text-white">MEDWATCH</span>
+                  <div className="text-[9px] text-cyan-200 font-semibold tracking-widest uppercase mt-0.5">
+                    Kerala Drug Control
                   </div>
                 </div>
-                <div>
-                  <span className="text-xl font-black text-blue-200">MED</span>
-                  <span className="text-xl font-black text-white">WATCH</span>
-                  <div className="text-[9px] text-blue-300 leading-none tracking-widest uppercase">Kerala Drug Control</div>
-                </div>
               </div>
-              <p className="text-blue-300 text-sm leading-relaxed max-w-md">
-                Official drug quality verification system of the Kerala Drug Control Department.
-                Verify any medicine batch before consumption — protecting 2.1 million+ citizens.
+              <p className="text-cyan-100 text-sm leading-relaxed max-w-sm">
+                Helping patients, families, and pharmacists across Kerala verify medicine safety in seconds — backed by official CDSCO and Kerala Drug Control lab records.
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="bg-blue-900/50 border border-blue-700 text-blue-300 text-xs px-3 py-1 rounded-full">CDSCO Connected</span>
-                <span className="bg-blue-900/50 border border-blue-700 text-blue-300 text-xs px-3 py-1 rounded-full">DPDP Act 2023 Compliant</span>
-                <span className="bg-blue-900/50 border border-blue-700 text-blue-300 text-xs px-3 py-1 rounded-full">ISO 27001</span>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <span className="bg-cyan-800/70 border border-cyan-500/40 text-cyan-100 text-xs font-medium px-3 py-1 rounded-full">CDSCO Connected</span>
+                <span className="bg-cyan-800/70 border border-cyan-500/40 text-cyan-100 text-xs font-medium px-3 py-1 rounded-full">DPDP Act 2023</span>
+                <span className="bg-cyan-800/70 border border-cyan-500/40 text-cyan-100 text-xs font-medium px-3 py-1 rounded-full">14 Kerala Districts</span>
               </div>
             </div>
 
-            {/* Quick Links */}
-            <div>
-              <div className="text-blue-300 text-xs font-bold tracking-widest uppercase mb-4">Quick Links</div>
-              <ul className="space-y-2 text-sm text-blue-200">
+            {/* Platform Links */}
+            <div className="md:col-span-3">
+              <div className="text-white text-xs font-bold tracking-wider uppercase mb-4">Platform</div>
+              <ul className="space-y-2.5 text-sm text-cyan-100">
                 {[
-                  { label: "🔍 Verify Medicine", href: "/search" },
-                  { label: "🚨 Active Recalls", href: "/alerts" },
-                  { label: "📋 Regulations", href: "/regulations" },
-                  { label: "📊 Drug Database", href: "/search" },
-                  { label: "🏥 Lab Network", href: "/regulations" },
+                  { label: "Verify a Medicine", href: "/search" },
+                  { label: "Active Recalls", href: "/alerts" },
+                  { label: "Official Regulations", href: "/regulations" },
+                  { label: "Report an Issue", href: "/report" },
+                  { label: "Staff Portal", href: "/staff/login" },
                 ].map((l) => (
-                  <li key={l.href}><a href={l.href} className="hover:text-white transition-colors">{l.label}</a></li>
+                  <li key={l.href}>
+                    <a href={l.href} className="hover:text-white transition-colors">{l.label}</a>
+                  </li>
                 ))}
               </ul>
             </div>
 
-            {/* Contact */}
-            <div>
-              <div className="text-blue-300 text-xs font-bold tracking-widest uppercase mb-4">Contact</div>
-              <ul className="space-y-2 text-sm text-blue-200">
-                <li>📍 Drug Control Bhavan, Thiruvananthapuram</li>
-                <li>📞 0471-2320551</li>
-                <li>✉️ drugcontrol@kerala.gov.in</li>
+            {/* Helpline & Office */}
+            <div className="md:col-span-4">
+              <div className="text-white text-xs font-bold tracking-wider uppercase mb-4">Need Help?</div>
+              <ul className="space-y-2.5 text-sm text-cyan-100">
+                <li>Drug Control Bhavan, Thiruvananthapuram, Kerala</li>
+                <li>
+                  <span className="text-cyan-200">Helpline:</span>{' '}
+                  <a href="tel:04712320551" className="font-semibold text-white hover:underline">0471-2320551</a>
+                </li>
+                <li>
+                  <span className="text-cyan-200">Email:</span>{' '}
+                  <a href="mailto:drugcontrol@kerala.gov.in" className="font-semibold text-white hover:underline">drugcontrol@kerala.gov.in</a>
+                </li>
                 <li className="pt-2">
-                  <span className="bg-green-900/40 border border-green-700 text-green-400 text-xs px-2 py-1 rounded-full">
-                    <span className="inline-block w-2 h-2 bg-green-400 rounded-full animate-pulse mr-1"></span>
-                    System Online
+                  <span className="inline-flex items-center gap-1.5 bg-cyan-800/70 border border-cyan-500/40 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    <span className="w-1.5 h-1.5 bg-cyan-300 rounded-full" />
+                    Public Portal Online
                   </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-blue-900 py-4 px-6 text-center text-blue-400 text-xs">
-            © 2024 Kerala Drug Control Department, Government of Kerala. All rights reserved. |
-            <a href="#" className="ml-2 hover:text-white">Privacy Policy</a> |
-            <a href="#" className="ml-2 hover:text-white">Terms of Use</a>
+          <div className="border-t border-cyan-600/60 py-5 px-4">
+            <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cyan-200">
+              <span>© 2026 Kerala Drug Control Department, Government of Kerala.</span>
+              <div className="flex items-center gap-4">
+                <a href="/regulations" className="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="/regulations" className="hover:text-white transition-colors">Terms of Use</a>
+              </div>
+            </div>
           </div>
         </footer>
         </LanguageProvider>

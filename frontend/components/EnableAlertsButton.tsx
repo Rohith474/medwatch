@@ -80,14 +80,14 @@ export default function EnableAlertsButton({ compact = false }: { compact?: bool
         type="button"
         onClick={handleSubscribe}
         disabled={status === 'loading' || status === 'subscribed'}
-        className={`pill-btn px-4 py-2 text-xs font-bold transition-all ${
-          status === 'subscribed'
-            ? 'bg-green-600/20 text-green-300 border border-green-400/40 cursor-default'
-            : 'bg-white/10 hover:bg-white/20 text-white border border-white/25'
-        }`}
+        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${status === 'subscribed'
+            ? 'bg-cyan-50 text-cyan-700 border border-cyan-200 cursor-default'
+            : 'bg-white hover:border-cyan-500 text-slate-800 border border-slate-200 cursor-pointer'
+          }`}
         title={msg || 'Enable free instant recall push alerts'}
       >
-        {status === 'subscribed' ? '✅ Alerts On' : status === 'loading' ? '⏳...' : '🔔 Enable Alerts'}
+        <span className={`w-2 h-2 rounded-full ${status === 'subscribed' ? 'bg-cyan-600' : 'bg-slate-400'}`} />
+        {status === 'subscribed' ? 'Alerts On' : status === 'loading' ? 'Enabling...' : 'Enable Alerts'}
       </button>
     );
   }
@@ -98,23 +98,23 @@ export default function EnableAlertsButton({ compact = false }: { compact?: bool
         type="button"
         onClick={handleSubscribe}
         disabled={status === 'loading' || status === 'subscribed'}
-        className={`pill-btn px-5 py-2.5 text-sm font-bold shadow-md transition-all ${
-          status === 'subscribed'
-            ? 'bg-green-600 text-white cursor-default'
+        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${status === 'subscribed'
+            ? 'bg-cyan-50 text-cyan-700 border border-cyan-200 cursor-default'
             : status === 'denied'
-            ? 'bg-red-100 text-red-700 border border-red-300'
-            : 'bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-500 hover:to-orange-400 text-white'
-        }`}
+              ? 'bg-red-50 text-red-700 border border-red-200'
+              : 'bg-cyan-600 hover:bg-cyan-700 text-white'
+          }`}
       >
+        <span className={`w-2 h-2 rounded-full ${status === 'subscribed' ? 'bg-cyan-600' : status === 'denied' ? 'bg-red-500' : 'bg-white'}`} />
         {status === 'subscribed'
-          ? '✅ Free Push Alerts Enabled'
+          ? 'Free Push Alerts Enabled'
           : status === 'loading'
-          ? '⏳ Enabling...'
-          : status === 'denied'
-          ? '🚫 Notifications Blocked in Browser'
-          : '🔔 Enable Free Push Alerts (₹0)'}
+            ? 'Enabling...'
+            : status === 'denied'
+              ? 'Notifications Blocked in Browser'
+              : 'Enable Free Push Alerts'}
       </button>
-      {msg && <span className="text-xs text-green-700 font-semibold">{msg}</span>}
+      {msg && <span className="text-xs text-cyan-700 font-semibold">{msg}</span>}
     </div>
   );
 }

@@ -16,7 +16,7 @@ const RESULT_BADGE: Record<string, string> = {
   SPURIOUS: 'bg-red-100 text-red-700 border-red-300',
   ADULTERATED: 'bg-red-100 text-red-700 border-red-300',
   MISBRANDED: 'bg-amber-100 text-amber-700 border-amber-300',
-  NO_ADVERSE: 'bg-teal-100 text-teal-700 border-teal-300',
+  NO_ADVERSE: 'bg-cyan-100 text-cyan-700 border-cyan-300',
   UNAVAILABLE: 'bg-gray-100 text-gray-700 border-gray-300',
 };
 
@@ -109,7 +109,7 @@ export default function ManageDrugsPage() {
                 )
               }
               disabled={filtered.length === 0}
-              className="pill-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
+              className="pill-btn bg-cyan-600 hover:bg-cyan-700 text-white px-4 py-2.5 text-sm font-bold disabled:opacity-50"
             >
               📥 Export CSV ({filtered.length})
             </button>
