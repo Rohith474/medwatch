@@ -1,6 +1,6 @@
 {
-  "name": "MEDWATCH — Kerala Drug Control",
-  "short_name": "MEDWATCH",
+  "name": "PharmCheck — Kerala Drug Control",
+  "short_name": "PharmCheck",
   "description": "Official drug quality verification and pharmacovigilance platform by the Kerala Drug Control Department.",
   "start_url": "/",
   "scope": "/",

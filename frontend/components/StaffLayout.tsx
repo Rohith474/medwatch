@@ -73,7 +73,7 @@ export default function StaffLayout({ children, user }: { children: React.ReactN
             +
           </span>
           <Link href="/" className="text-sm font-bold tracking-wider uppercase text-white">
-            MEDWATCH
+            PharmCheck
           </Link>
         </div>
 

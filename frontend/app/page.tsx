@@ -40,7 +40,7 @@ export default function HomePage() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <pattern id="medwatch-hex" width="56" height="48.5" patternUnits="userSpaceOnUse">
+            <pattern id="PharmCheck-hex" width="56" height="48.5" patternUnits="userSpaceOnUse">
               <path
                 d="M28 0 L56 16.17 L56 48.5 L28 64.67 L0 48.5 L0 16.17 Z"
                 fill="none"
@@ -52,7 +52,7 @@ export default function HomePage() {
               <circle cx="0" cy="16.17" r="2" fill="#a5f3fc" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#medwatch-hex)" />
+          <rect width="100%" height="100%" fill="url(#PharmCheck-hex)" />
         </svg>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 py-14 md:py-20">
@@ -219,7 +219,7 @@ export default function HomePage() {
         <div>
           <h2 className="text-xl font-serif font-bold text-neutral-950">6 Official Verdict Stamps</h2>
           <p className="text-xs text-neutral-600 mt-0.5 mb-5">
-            MEDWATCH never displays &quot;PASS&quot; — absence of a record is not a quality clearance.
+            PharmCheck never displays &quot;PASS&quot; — absence of a record is not a quality clearance.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[

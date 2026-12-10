@@ -13,14 +13,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "MEDWATCH — Kerala Drug Control | Drug Quality Verification",
+  title: "PharmCheck — Kerala Drug Control | Drug Quality Verification",
   description: "Official drug quality verification platform by Kerala Drug Control Department. Check if your medicine batch is NSQ, Spurious, or Adulterated.",
   keywords: "drug verification, NSQ, spurious drug, Kerala Drug Control, CDSCO, medicine safety",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "MEDWATCH",
+    title: "PharmCheck",
   },
   icons: {
     icon: [
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <path d="M12 11v6M9 14h6" />
                 </svg>
                 <div className="leading-none">
-                  <span className="text-lg font-black italic tracking-tight text-white">MEDWATCH</span>
+                  <span className="text-lg font-black italic tracking-tight text-white">PharmCheck</span>
                   <div className="text-[9px] text-cyan-200 font-semibold tracking-widest uppercase mt-0.5">
                     Kerala Drug Control
                   </div>

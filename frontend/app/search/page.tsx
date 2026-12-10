@@ -1,6 +1,6 @@
 'use client';
-import { useState } from 'react';
-import { searchDrug, SearchResult } from '@/lib/api';
+import { useEffect, useState } from 'react';
+import { autocompleteSearch, AutocompleteSuggestion, searchDrug, SearchResult } from '@/lib/api';
 import Link from 'next/link';
 import CameraScanner from '@/components/CameraScanner';
 import { useLang } from '@/lib/i18n';
@@ -66,7 +66,42 @@ export default function SearchPage() {
   const [result, setResult] = useState<SearchResult | null>(null);
   const [error, setError] = useState('');
   const [showScanner, setShowScanner] = useState(false);
+  const [batchSuggestions, setBatchSuggestions] = useState<AutocompleteSuggestion[]>([]);
+  const [drugSuggestions, setDrugSuggestions] = useState<AutocompleteSuggestion[]>([]);
+  const [activeDropdown, setActiveDropdown] = useState<'batch' | 'drug' | null>(null);
   const { t } = useLang();
+
+  useEffect(() => {
+    if (activeDropdown !== 'batch' || !batchNo.trim()) {
+      setBatchSuggestions([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      const items = await autocompleteSearch(batchNo, 'batch');
+      setBatchSuggestions(items);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [batchNo, activeDropdown]);
+
+  useEffect(() => {
+    if (activeDropdown !== 'drug' || !drugName.trim()) {
+      setDrugSuggestions([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      const items = await autocompleteSearch(drugName, 'drug');
+      setDrugSuggestions(items);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [drugName, activeDropdown]);
+
+  const handleSelectSuggestion = (s: AutocompleteSuggestion) => {
+    setBatchNo(s.batch_no);
+    setDrugName(s.brand_name);
+    setActiveDropdown(null);
+    setBatchSuggestions([]);
+    setDrugSuggestions([]);
+  };
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,7 +122,8 @@ export default function SearchPage() {
     }
   };
 
-  const cfg = result ? STATUS_CONFIG[result.status] || STATUS_CONFIG.DATA_UNAVAILABLE : null;
+  const statusKey = result?.result?.result_status || result?.status || 'DATA_UNAVAILABLE';
+  const cfg = result ? STATUS_CONFIG[statusKey] || STATUS_CONFIG.DATA_UNAVAILABLE : null;
 
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4 text-slate-900">
@@ -102,29 +138,74 @@ export default function SearchPage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
                   {t('label_batch')}
                 </label>
                 <input
                   type="text"
                   value={batchNo}
-                  onChange={(e) => setBatchNo(e.target.value)}
+                  onFocus={() => setActiveDropdown('batch')}
+                  onBlur={() => setTimeout(() => setActiveDropdown(null), 150)}
+                  onChange={(e) => {
+                    setBatchNo(e.target.value);
+                    setActiveDropdown('batch');
+                  }}
                   placeholder="e.g. CIP2024001"
                   className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
                 />
+                {activeDropdown === 'batch' && batchSuggestions.length > 0 && (
+                  <ul className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100">
+                    {batchSuggestions.map((s) => (
+                      <li key={`${s.batch_no}-${s.brand_name}`}>
+                        <button
+                          type="button"
+                          onMouseDown={() => handleSelectSuggestion(s)}
+                          className="w-full text-left px-3.5 py-2 hover:bg-cyan-50 text-sm flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <span className="font-mono font-semibold text-slate-900">{s.batch_no}</span>
+                          <span className="text-xs text-slate-500 truncate">{s.brand_name}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">
                   {t('label_drug')}
                 </label>
                 <input
                   type="text"
                   value={drugName}
-                  onChange={(e) => setDrugName(e.target.value)}
+                  onFocus={() => setActiveDropdown('drug')}
+                  onBlur={() => setTimeout(() => setActiveDropdown(null), 150)}
+                  onChange={(e) => {
+                    setDrugName(e.target.value);
+                    setActiveDropdown('drug');
+                  }}
                   placeholder="e.g. Paracip 500"
                   className="w-full border border-slate-300 focus:border-cyan-700 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-slate-900"
                 />
+                {activeDropdown === 'drug' && drugSuggestions.length > 0 && (
+                  <ul className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-56 overflow-y-auto divide-y divide-slate-100">
+                    {drugSuggestions.map((s) => (
+                      <li key={`${s.batch_no}-${s.brand_name}`}>
+                        <button
+                          type="button"
+                          onMouseDown={() => handleSelectSuggestion(s)}
+                          className="w-full text-left px-3.5 py-2 hover:bg-cyan-50 text-sm flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <span className="font-semibold text-slate-900">
+                            {s.brand_name}
+                            {s.generic_name ? <span className="text-xs font-normal text-slate-500 ml-1.5">({s.generic_name})</span> : null}
+                          </span>
+                          <span className="font-mono text-xs text-slate-500">{s.batch_no}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
 

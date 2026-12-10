@@ -33,7 +33,7 @@ export default function Navbar() {
             <path d="M12 11v6M9 14h6" />
           </svg>
           <div className="leading-none">
-            <span className="text-lg font-black italic tracking-tight text-slate-950">MEDWATCH</span>
+            <span className="text-lg font-black italic tracking-tight text-slate-950">PharmCheck</span>
             <div className="text-[9px] text-slate-500 font-semibold tracking-widest uppercase mt-0.5">
               Kerala Drug Control
             </div>

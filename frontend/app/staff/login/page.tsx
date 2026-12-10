@@ -66,7 +66,7 @@ export default function StaffLoginPage() {
             <span className="w-8 h-8 rounded-lg bg-cyan-700 text-white flex items-center justify-center font-black text-base">
               +
             </span>
-            <span className="text-xl font-bold tracking-tight text-slate-900">MEDWATCH</span>
+            <span className="text-xl font-bold tracking-tight text-slate-900">PharmCheck</span>
           </div>
           <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">
             Kerala Drug Control Department — Staff Portal

@@ -1,7 +1,7 @@
-// MEDWATCH Service Worker — 100% Free Web Push Notifications (DPDP Act Discreet Mode)
+// PharmCheck Service Worker — 100% Free Web Push Notifications (DPDP Act Discreet Mode)
 self.addEventListener('push', function (event) {
   let data = {
-    title: 'MEDWATCH Health Advisory',
+    title: 'PharmCheck Health Advisory',
     body: 'Important medicine safety update available. Tap to view.',
     url: '/alerts',
   };
@@ -19,7 +19,7 @@ self.addEventListener('push', function (event) {
       body: data.body,
       icon: '/favicon.ico',
       badge: '/favicon.ico',
-      tag: 'medwatch-alert-' + (data.id || 'latest'),
+      tag: 'PharmCheck-alert-' + (data.id || 'latest'),
       data: { url: data.url || '/alerts' },
     })
   );

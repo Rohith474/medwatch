@@ -19,6 +19,41 @@ RESULT_LABELS = {
 # DATA_UNAVAILABLE is returned when input is insufficient (handled separately in the view)
 
 
+class SearchAutocompleteView(APIView):
+    """Instant autocomplete suggestions for batch numbers and drug names."""
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        q = request.query_params.get('q', '').strip()
+        field = request.query_params.get('field', 'drug').strip()
+        if len(q) < 1:
+            return Response([])
+
+        qs = LabResult.objects.filter(is_active=True).select_related('drug')
+        if field == 'batch':
+            qs = qs.filter(batch_no__icontains=q)
+        else:
+            qs = qs.filter(
+                Q(drug__brand_name__icontains=q) | Q(drug__generic_name__icontains=q)
+            )
+
+        seen = set()
+        suggestions = []
+        for lr in qs.order_by('-created_at')[:30]:
+            key = (lr.batch_no, lr.drug.brand_name)
+            if key in seen:
+                continue
+            seen.add(key)
+            suggestions.append({
+                'batch_no': lr.batch_no,
+                'brand_name': lr.drug.brand_name,
+                'generic_name': lr.drug.generic_name,
+            })
+            if len(suggestions) >= 8:
+                break
+        return Response(suggestions)
+
+
 class DrugSearchView(APIView):
     permission_classes = [AllowAny]
 

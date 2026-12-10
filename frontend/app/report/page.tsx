@@ -75,7 +75,7 @@ function ReportFormContent() {
       const res = await submitCitizenReport(form);
       setSubmitted({ reference_code: res.reference_code, message: res.message });
       if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-        new Notification('MEDWATCH Safety Advisory', {
+        new Notification('PharmCheck Safety Advisory', {
           body: 'Stop using the reported medicine immediately and keep the strip + purchase bill safely.',
           icon: '/favicon.ico',
         });

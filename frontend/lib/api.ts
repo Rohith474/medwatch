@@ -37,6 +37,23 @@ export interface Notification {
   is_read: boolean;
 }
 
+export interface AutocompleteSuggestion {
+  batch_no: string;
+  brand_name: string;
+  generic_name: string;
+}
+
+export async function autocompleteSearch(
+  q: string,
+  field: 'batch' | 'drug'
+): Promise<AutocompleteSuggestion[]> {
+  if (!q.trim()) return [];
+  const params = new URLSearchParams({ q: q.trim(), field });
+  const res = await fetch(`${API_BASE}/api/v1/search/autocomplete/?${params.toString()}`);
+  if (!res.ok) return [];
+  return res.json();
+}
+
 export async function searchDrug(batch_number: string, drug_name: string): Promise<SearchResult> {
   const res = await fetch(`${API_BASE}/api/v1/search/`, {
     method: 'POST',
@@ -47,7 +64,22 @@ export async function searchDrug(batch_number: string, drug_name: string): Promi
     const err = await res.json().catch(() => ({}));
     throw new Error(err.detail || `Server error: ${res.status}`);
   }
-  return res.json();
+  const data = await res.json();
+  if (data && data.result) {
+    const rawStatus = data.result.result_status || data.status;
+    const statusMap: Record<string, string> = {
+      NSQ: 'NSQ_FOUND',
+      SPURIOUS: 'SPURIOUS_DRUG',
+      NO_ADVERSE: 'NO_ADVERSE_REPORT',
+    };
+    return {
+      ...data.result,
+      status: statusMap[rawStatus] || rawStatus,
+      drug_name: data.result.brand_name || data.result.generic_name || data.drug_name,
+      batch_number: data.result.batch_no || data.result.batch_number,
+    };
+  }
+  return data;
 }
 
 export async function getRegulations(): Promise<Regulation[]> {

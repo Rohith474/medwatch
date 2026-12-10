@@ -7,7 +7,7 @@ from .views import (
     StaffManagementView, StaffVerifyView, StaffChangePasswordView,
     StaffSendNotificationView, StaffRegisterView,
     StaffDeleteView, StaffDrugManageView, StaffCDSCOImportView,
-    StaffCDSCOAutoSyncView, StaffCitizenReportsView, StaffAuditLogView,
+    StaffCitizenReportsView, StaffAuditLogView,
 )
 
 urlpatterns = [
@@ -24,7 +24,6 @@ urlpatterns = [
 
     # Staff portal — data operations
     path('staff/cdsco-import/', StaffCDSCOImportView.as_view(), name='staff-cdsco-import'),
-    path('staff/cdsco-sync/', StaffCDSCOAutoSyncView.as_view(), name='staff-cdsco-sync'),
     path('staff/reports/', StaffCitizenReportsView.as_view(), name='staff-reports'),
     path('staff/reports/<int:pk>/', StaffCitizenReportsView.as_view(), name='staff-report-detail'),
     path('staff/drugs/', StaffDrugManageView.as_view(), name='staff-drugs-list'),

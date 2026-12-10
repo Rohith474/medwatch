@@ -356,16 +356,6 @@ export interface CDSCOAutoSyncResult extends CDSCOImportResult {
   errors: string[];
 }
 
-export async function autoSyncCDSCO(): Promise<CDSCOAutoSyncResult> {
-  const res = await fetch(`${API}/auth/staff/cdsco-sync/`, {
-    method: 'POST',
-    headers: authHeaders(),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Auto-sync failed');
-  return data;
-}
-
 // ── Citizen Reports (Super Admin & Approver) ──────────────────────────────────
 
 export interface CitizenReportItem {

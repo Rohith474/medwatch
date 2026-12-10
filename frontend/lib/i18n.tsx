@@ -116,7 +116,7 @@ const TRANSLATIONS: Record<string, { en: string; ml: string }> = {
   },
   home_step3_t: { en: 'Get Instant Result', ml: 'ഉടൻ ഫലം ലഭിക്കുക' },
   home_step3_d: {
-    en: 'MEDWATCH checks CDSCO and Kerala Drug Control databases and returns a verified safety status in seconds.',
+    en: 'PharmCheck checks CDSCO and Kerala Drug Control databases and returns a verified safety status in seconds.',
     ml: 'CDSCO, കേരള ഡ്രഗ് കൺട്രോൾ വിവരങ്ങൾ പരിശോധിച്ച് നിമിഷങ്ങൾക്കകം സുരക്ഷാ വിവരം നൽകുന്നു.',
   },
   home_verify_cta: { en: 'Verify My Medicine Now', ml: 'എന്റെ മരുന്ന് ഇപ്പോൾ പരിശോധിക്കുക' },
@@ -128,8 +128,8 @@ const TRANSLATIONS: Record<string, { en: string; ml: string }> = {
   home_view_all: { en: 'View All →', ml: 'എല്ലാം കാണുക →' },
   home_res_title: { en: 'Understanding Your Results', ml: 'പരിശോധനാ ഫലങ്ങൾ മനസ്സിലാക്കാം' },
   home_res_sub: {
-    en: 'MEDWATCH never shows "PASS". Absence of a record means no adverse report — not a quality clearance.',
-    ml: 'MEDWATCH ഒരിക്കലും "PASS" എന്ന് കാണിക്കില്ല. റിപ്പോർട്ട് ഇല്ല എന്നത് ഗുണനിലവാര സർട്ടിഫിക്കറ്റല്ല.',
+    en: 'PharmCheck never shows "PASS". Absence of a record means no adverse report — not a quality clearance.',
+    ml: 'PharmCheck ഒരിക്കലും "PASS" എന്ന് കാണിക്കില്ല. റിപ്പോർട്ട് ഇല്ല എന്നത് ഗുണനിലവാര സർട്ടിഫിക്കറ്റല്ല.',
   },
   home_cta_title: { en: "Don't Risk Your Health", ml: 'ആരോഗ്യം പണയം വെക്കരുത്' },
   home_cta_sub: {
@@ -203,14 +203,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>('en');
 
   useEffect(() => {
-    const saved = localStorage.getItem('medwatch_lang');
+    const saved = localStorage.getItem('PharmCheck_lang');
     if (saved === 'ml' || saved === 'en') setLangState(saved);
   }, []);
 
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('medwatch_lang', l);
+      localStorage.setItem('PharmCheck_lang', l);
     }
   };
 
