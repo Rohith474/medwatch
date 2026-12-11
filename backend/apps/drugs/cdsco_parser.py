@@ -65,14 +65,14 @@ def _map_headers(header_row: list) -> dict:
             mapping.setdefault('generic', idx)
         elif 'batch' in h or 'b.no' in h or 'b no' in h:
             mapping.setdefault('batch', idx)
-        elif 'mfg' in h or 'manufactur' in h or 'marketed' in h:
+        elif 'date' in h or 'mfg date' in h or 'exp' in h:
+            mapping.setdefault('date', idx)
+        elif 'manufactur' in h or 'marketed' in h or h == 'mfg' or 'mfg by' in h or 'mfg.' in h:
             mapping.setdefault('manufacturer', idx)
         elif 'reason' in h or 'remark' in h or 'failure' in h or 'result' in h or 'defect' in h:
             mapping.setdefault('reason', idx)
         elif 'lab' in h or 'tested' in h:
             mapping.setdefault('lab', idx)
-        elif 'date' in h:
-            mapping.setdefault('date', idx)
     return mapping
 
 
@@ -86,34 +86,37 @@ def parse_cdsco_pdf(pdf_source, source_label: str = 'CDSCO') -> dict:
 
     imported = []
     skipped = 0
+    last_col_map = {}
 
     with pdfplumber.open(pdf_source) as pdf:
         for page in pdf.pages:
             tables = page.extract_tables() or []
             for table in tables:
-                if not table or len(table) < 2:
+                if not table:
                     continue
 
                 # Find header row within first 3 rows
-                header_idx = 0
+                start_idx = 0
                 col_map = {}
                 for i in range(min(3, len(table))):
                     candidate = _map_headers(table[i])
                     if 'drug' in candidate and 'batch' in candidate:
-                        header_idx = i
+                        start_idx = i + 1
                         col_map = candidate
+                        last_col_map = col_map
                         break
 
                 if not col_map:
-                    # Fallback positional mapping for standard CDSCO 5+ col tables:
-                    # [Sl.No, Drug Name, Batch No, Manufacturer, Reason/Lab]
-                    if len(table[0]) >= 4:
+                    if last_col_map and len(table[0]) > max(last_col_map.values()):
+                        col_map = last_col_map
+                        start_idx = 0
+                    elif len(table[0]) >= 4:
                         col_map = {'drug': 1, 'batch': 2, 'manufacturer': 3, 'reason': 4}
-                        header_idx = 0
+                        start_idx = 0
                     else:
                         continue
 
-                for row in table[header_idx + 1:]:
+                for row in table[start_idx:]:
                     if not row or len(row) <= max(col_map.values()):
                         continue
 
@@ -151,6 +154,9 @@ def parse_cdsco_pdf(pdf_source, source_label: str = 'CDSCO') -> dict:
                         brand_name=drug_name[:255],
                         defaults={'generic_name': generic_name[:255], 'manufacturer': mfr},
                     )
+                    if not drug.manufacturer and mfr:
+                        drug.manufacturer = mfr
+                        drug.save(update_fields=['manufacturer'])
 
                     # Deduplicate by (drug, batch_no)
                     if LabResult.objects.filter(drug=drug, batch_no=batch_no[:100]).exists():
