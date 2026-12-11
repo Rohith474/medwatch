@@ -156,8 +156,19 @@ export default function StaffRegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (form.password.length < 8) {
-      setError('Password must be at least 8 characters.');
+    const cleanedMobile = form.mobile.replace(/[\s-]/g, '');
+    if (!/^(\+\d{1,3})?\d{10}$/.test(cleanedMobile)) {
+      setError('Please enter a valid 10-digit mobile number (e.g. 9876543210 or +919876543210).');
+      return;
+    }
+    if (
+      form.password.length < 8 ||
+      !/[A-Z]/.test(form.password) ||
+      !/[a-z]/.test(form.password) ||
+      !/\d/.test(form.password) ||
+      !/[^A-Za-z0-9]/.test(form.password)
+    ) {
+      setError('Password must be at least 8 characters and include uppercase, lowercase, number, and special character.');
       return;
     }
     if (form.password !== form.confirmPassword) {

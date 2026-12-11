@@ -18,8 +18,14 @@ export default function ChangePasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (newPassword.length < 8) {
-      setError('Password must be at least 8 characters.');
+    if (
+      newPassword.length < 8 ||
+      !/[A-Z]/.test(newPassword) ||
+      !/[a-z]/.test(newPassword) ||
+      !/\d/.test(newPassword) ||
+      !/[^A-Za-z0-9]/.test(newPassword)
+    ) {
+      setError('Password must be at least 8 characters and include uppercase, lowercase, number, and special character.');
       return;
     }
     if (newPassword !== confirm) {
@@ -125,6 +131,8 @@ export default function ChangePasswordPage() {
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { label: '8+ characters', ok: newPassword.length >= 8 },
+                      { label: 'Uppercase & lowercase', ok: /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) },
+                      { label: 'Number & special char', ok: /\d/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) },
                       { label: 'Uppercase letter', ok: /[A-Z]/.test(newPassword) },
                       { label: 'Number', ok: /\d/.test(newPassword) },
                       { label: 'Passwords match', ok: newPassword.length > 0 && newPassword === confirm },

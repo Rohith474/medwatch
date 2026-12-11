@@ -549,14 +549,38 @@ class StaffVerifyView(APIView):
         return Response({'error': 'Invalid action. Use "verify" or "suspend".'}, status=400)
 
 
+def _validate_password_strength(password: str):
+    """Return an error message if password does not meet complexity rules, else None."""
+    if not password or len(password) < 8:
+        return 'Password must be at least 8 characters long.'
+    if not re.search(r'[A-Z]', password):
+        return 'Password must contain at least one uppercase letter.'
+    if not re.search(r'[a-z]', password):
+        return 'Password must contain at least one lowercase letter.'
+    if not re.search(r'\d', password):
+        return 'Password must contain at least one number.'
+    if not re.search(r'[^A-Za-z0-9]', password):
+        return 'Password must contain at least one special character.'
+    return None
+
+
+def _validate_mobile_number(mobile: str):
+    """Return an error message if mobile number is invalid, else None."""
+    cleaned = re.sub(r'[\s-]', '', mobile or '')
+    if not re.fullmatch(r'(\+\d{1,3})?\d{10}', cleaned):
+        return 'Please enter a valid 10-digit mobile number (e.g. 9876543210 or +919876543210).'
+    return None
+
+
 class StaffChangePasswordView(APIView):
     """Change password — required on first login (must_change_password=True)."""
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
         new_password = request.data.get('new_password', '').strip()
-        if not new_password or len(new_password) < 8:
-            return Response({'error': 'Password must be at least 8 characters.'}, status=400)
+        pw_err = _validate_password_strength(new_password)
+        if pw_err:
+            return Response({'error': pw_err}, status=400)
 
         user = request.user
         user.set_password(new_password)
@@ -627,11 +651,13 @@ class StaffRegisterView(APIView):
         if not all([mobile, name, password, role]):
             return Response({'error': 'Name, mobile, password, and role are required.'}, status=400)
 
-        if len(mobile) < 10:
-            return Response({'error': 'Please enter a valid 10-digit mobile number.'}, status=400)
+        mobile_err = _validate_mobile_number(mobile)
+        if mobile_err:
+            return Response({'error': mobile_err}, status=400)
 
-        if len(password) < 8:
-            return Response({'error': 'Password must be at least 8 characters.'}, status=400)
+        pw_err = _validate_password_strength(password)
+        if pw_err:
+            return Response({'error': pw_err}, status=400)
 
         if role not in self.ALLOWED_ROLES:
             return Response({
